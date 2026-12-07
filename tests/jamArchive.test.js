@@ -48,7 +48,7 @@ test('snapshots survive a fresh archive instance, isolate feeds and only rewrite
     const archive = createJamArchive(store);
     const event = {
         id: 'a/long@source-id?é',
-        region: 'america',
+        region: 'europe',
         title: 'Community jam',
         start: '2025-01-01',
         allDay: true,
@@ -57,12 +57,12 @@ test('snapshots survive a fresh archive instance, isolate feeds and only rewrite
     assert.deepEqual(await Promise.all([archive.save(event), archive.save(event)]), [true, true]);
     assert.equal(writes, 1);
     const reloaded = createJamArchive(store);
-    assert.deepEqual(await reloaded.load('america', event.id), { ...event, archiveStored: true });
+    assert.deepEqual(await reloaded.load('europe', event.id), { ...event, archiveStored: true });
     assert.equal((await reloaded.list()).length, 1);
-    assert.equal(await reloaded.load('europe', event.id), null);
+    assert.equal(await reloaded.load('dutch', event.id), null);
     await archive.save({ ...event, title: 'Updated title' });
     assert.equal(writes, 2);
-    assert.equal((await reloaded.load('america', event.id)).title, 'Updated title');
+    assert.equal((await reloaded.load('europe', event.id)).title, 'Updated title');
     assert.equal((await archive.list())[0].title, 'Updated title');
     assert.ok([...records.keys()].every((key) => key.length < 600));
 });

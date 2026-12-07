@@ -8,22 +8,22 @@ export function jamPath(event) {
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/^-|-$/g, '') || 'event';
-    const international = ['europe', 'america'].includes(event.region);
-    const id = international
-        ? Array.from(new TextEncoder().encode(event.id), (byte) =>
-              byte.toString(16).padStart(2, '0')
-          ).join('')
-        : event.id;
+    const id =
+        event.region === 'europe'
+            ? Array.from(new TextEncoder().encode(event.id), (byte) =>
+                  byte.toString(16).padStart(2, '0')
+              ).join('')
+            : event.id;
     return `${jamAgendaPath(event)}/${title}--${id}`;
 }
 
 export function jamAgendaPath(event) {
-    return ['europe', 'america'].includes(event.region) ? `/jams/${event.region}` : '/jams';
+    return event.region === 'europe' ? '/jams/europe' : '/jams';
 }
 
 export function eventIdFromSlug(slug, region) {
     const id = slug.slice(slug.lastIndexOf('--') + 2);
-    if (['europe', 'america'].includes(region)) {
+    if (region === 'europe') {
         if (!slug.includes('--') || !/^(?:[a-f0-9]{2})+$/.test(id) || id.length > 4096) return null;
         try {
             return new TextDecoder('utf-8', { fatal: true }).decode(

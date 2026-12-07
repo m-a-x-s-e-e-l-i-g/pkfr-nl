@@ -4,7 +4,7 @@
 
 The site is maintained by Max Seelig. Event dates, locations and descriptions come from the published calendars. Each jam has a canonical detail page with the full available information and original source links. Times in the Dutch agenda use Europe/Amsterdam; all-day dates are labeled explicitly.
 
-The live feeds below contain current and upcoming published Dutch events, with recurring events expanded up to five years ahead. Their retrievedAt timestamp is the source retrieval time, not an event edit time. Source data is cached for five minutes. They return HTTP 503 when the calendar cannot be loaded. The past-event archive combines available calendar history with saved snapshots, retaining captured events that disappear from their source. Events removed before they were captured cannot be recovered. European and American agendas are separate external community sources.
+The live feeds below contain current and upcoming published Dutch events, with recurring events expanded up to five years ahead. Their retrievedAt timestamp is the source retrieval time, not an event edit time. Source data is cached for five minutes. They return HTTP 503 when the calendar cannot be loaded. The past-event archive combines available Dutch and European calendar history with saved snapshots, retaining captured events that disappear from their source. Events removed before they were captured cannot be recovered. The European agenda comes from an external community source.
 
 ## Dutch event calendar
 
@@ -25,7 +25,6 @@ The live feeds below contain current and upcoming published Dutch events, with r
 ## International calendars
 
 - [European parkour jams](https://www.pkfr.nl/jams/europe): Calendar sourced from MATTTMA, with individual detail routes and original source links.
-- [American Parkour events](https://www.pkfr.nl/jams/america): Calendar sourced from American Parkour Community Events, with individual detail routes and original source links.
 
 ## Discovery
 

@@ -122,13 +122,6 @@
 			<p>{@html $t('jams.europeDescription')}</p>
 			<a href="/jams/europe" class="button">{$t('jams.europeButton')}</a>
 		</div>
-
-		<div class="section-card">
-			<span class="card-icon">🇺🇸</span>
-			<h2>{$t('jams.americaTitle')}</h2>
-			<p>{@html $t('jams.americaDescription')}</p>
-			<a href="/jams/america" class="button">{$t('jams.americaButton')}</a>
-		</div>
 	</div>
 </section>
 

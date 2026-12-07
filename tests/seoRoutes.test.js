@@ -14,16 +14,33 @@ test('sitemap and archive retain past details, paginate and handle unavailable s
                 start: '2001-01-01',
                 allDay: true,
                 ...(index % 2 ? { region: 'europe' } : {})
-            })).concat({
-                id: 'removedFuture',
-                title: 'Removed future event',
-                start: '2040-01-01',
-                allDay: true
-            }),
+            })).concat(
+                {
+                    id: 'removedFuture',
+                    title: 'Removed future event',
+                    start: '2040-01-01',
+                    allDay: true
+                },
+                {
+                    id: 'legacy-apk',
+                    title: 'Retired APK jam',
+                    region: 'america',
+                    start: '2001-01-01',
+                    allDay: true
+                }
+            ),
         upcoming: async () => [
             { id: 'upcoming', title: 'Upcoming jam', start: '2040-01-01', allDay: true }
         ],
-        international: async () => [],
+        international: async () => [
+            {
+                id: 'upcoming-eu',
+                title: 'Upcoming European jam',
+                region: 'europe',
+                start: '2040-01-01',
+                allDay: true
+            }
+        ],
         pastDutch: async () => [
             { id: 'neverCaptured', title: 'Old calendar jam', start: '2000-01-01', allDay: true },
             {
@@ -43,7 +60,7 @@ test('sitemap and archive retain past details, paginate and handle unavailable s
         [resolve('src/lib/server/jamEvents.js').replaceAll('\\', '/')]:
             'export const loadJams = () => globalThis.__pkfrSeoFixtures.upcoming(); export const loadPastDutchJams = () => globalThis.__pkfrSeoFixtures.pastDutch();',
         [resolve('src/lib/server/internationalJams.js').replaceAll('\\', '/')]:
-            'export const loadInternationalJams = () => globalThis.__pkfrSeoFixtures.international(); export const loadPastInternationalJams = (region) => globalThis.__pkfrSeoFixtures.pastInternational(region);'
+            'export const loadInternationalJams = () => globalThis.__pkfrSeoFixtures.international(); export const loadPastInternationalJams = () => globalThis.__pkfrSeoFixtures.pastInternational();'
     };
     const server = await createServer({
         configFile: false,
@@ -68,6 +85,8 @@ test('sitemap and archive retain past details, paginate and handle unavailable s
         const xml = await response.text();
         assert.match(xml, /past-jam-0--past0/);
         assert.match(xml, /upcoming-jam--upcoming/);
+        assert.match(xml, /\/jams\/europe\/upcoming-european-jam--/);
+        assert.doesNotMatch(xml, /\/jams\/america|retired-apk-jam/);
         assert.ok(!xml.includes('removedFuture'));
         assert.match(xml, /old-calendar-jam--neverCaptured/);
         for (const gym of gymList) assert.ok(xml.includes(`https://www.pkfr.nl${gymPath(gym)}`));
@@ -79,6 +98,7 @@ test('sitemap and archive retain past details, paginate and handle unavailable s
         assert.equal(first.events.length, 30);
         assert.equal(first.pages, 2);
         assert.equal(first.total, 36);
+        assert.ok(!first.events.some((event) => event.id === 'legacy-apk'));
         assert.equal(
             first.events.find((event) => event.id === 'past0').descriptionText,
             'Fresh source description'
@@ -88,6 +108,7 @@ test('sitemap and archive retain past details, paginate and handle unavailable s
         await assert.rejects(() => archive('?page=3'), { status: 404 });
         await assert.rejects(() => archive('?page=-1'), { status: 400 });
         await assert.rejects(() => archive('?region=invalid'), { status: 400 });
+        await assert.rejects(() => archive('?region=america'), { status: 400 });
         fixtures.upcoming = async () => {
             throw new Error('Calendar unavailable');
         };

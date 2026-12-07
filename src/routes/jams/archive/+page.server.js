@@ -8,7 +8,7 @@ export async function load({ url, fetch }) {
     const region = url.searchParams.get('region') || 'all';
     const rawPage = url.searchParams.get('page') || '1';
     if (
-        !['all', 'dutch', 'europe', 'america'].includes(region) ||
+        !['all', 'dutch', 'europe'].includes(region) ||
         !/^[1-9]\d*$/.test(rawPage) ||
         Number(rawPage) > 10000
     )

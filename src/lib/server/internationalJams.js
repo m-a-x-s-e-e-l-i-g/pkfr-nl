@@ -5,7 +5,6 @@ import { error } from '@sveltejs/kit';
 import { archivedJam, preserveJam, preserveJamHistory } from './jamArchive.js';
 
 const EUROPE_SOURCE = 'https://www.matttma.de/en/parkourjamcalendar';
-const AMERICA_SOURCE = 'https://americanparkour.com/community-events/';
 let cachedEurope;
 let pendingEurope;
 
@@ -40,17 +39,14 @@ function europeUrl(item) {
     return EUROPE_SOURCE;
 }
 
-export function normalizeInternationalJam(item, region) {
+export function normalizeInternationalJam(item) {
     if (!item || typeof item.start !== 'string') return null;
     const start = item.start.trim();
     if (!start || Number.isNaN(Date.parse(start))) return null;
-    const allDay =
-        region === 'europe'
-            ? [true, 1, '1'].includes(item.all_day) || /^\d{4}-\d{2}-\d{2}$/.test(start)
-            : Boolean(item.allDay);
+    const allDay = [true, 1, '1'].includes(item.all_day) || /^\d{4}-\d{2}-\d{2}$/.test(start);
     let end = typeof item.end === 'string' ? item.end.trim() : null;
-    // MATTTMA ends are inclusive; the American iCal feed already uses exclusive ends.
-    if (region === 'europe' && allDay) {
+    // MATTTMA's all-day end dates are inclusive.
+    if (allDay) {
         const inclusiveEnd = Date.parse(end || start);
         end = new Date(
             Math.max(
@@ -66,11 +62,8 @@ export function normalizeInternationalJam(item, region) {
         summary: item.title,
         start: allDay ? { date: start.slice(0, 10) } : { dateTime: start },
         end: allDay ? { date: end?.slice(0, 10) } : { dateTime: end },
-        description: region === 'europe' ? item.desc : item.extendedProps?.description,
-        location:
-            region === 'europe'
-                ? item.venue?.address || item.venue?.name
-                : item.extendedProps?.location
+        description: item.desc,
+        location: item.venue?.address || item.venue?.name
     });
     if (!event) return null;
     // Floating source times retain their wall-clock time regardless of the server timezone.
@@ -78,7 +71,7 @@ export function normalizeInternationalJam(item, region) {
         event.start += 'Z';
         if (event.end && !/Z$|[+-]\d{2}:?\d{2}$/.test(event.end)) event.end += 'Z';
         event.timeZone = 'UTC';
-        const sourceTimeZone = region === 'europe' ? item.time_zone : item.timeZone;
+        const sourceTimeZone = item.time_zone;
         if (sourceTimeZone) {
             try {
                 new Intl.DateTimeFormat('en', { timeZone: sourceTimeZone }).format();
@@ -88,97 +81,78 @@ export function normalizeInternationalJam(item, region) {
             }
         }
     }
-    event.region = region;
-    event.url = region === 'europe' ? europeUrl(item) : safeUrl(item.url) || AMERICA_SOURCE;
+    event.region = 'europe';
+    event.url = europeUrl(item);
     return event;
 }
 
-export function upcomingInternationalJams(items, region, now = new Date()) {
+export function upcomingInternationalJams(items, now = new Date()) {
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: JAM_TIME_ZONE }).format(now);
     return (Array.isArray(items) ? items : [])
-        .map((item) => normalizeInternationalJam(item, region))
+        .map(normalizeInternationalJam)
         .filter((event) => event && lastEventDate(event).slice(0, 10) >= today)
         .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
 }
 
-async function loadInternationalItems(region, fetch, includePast = false) {
-    let items;
-    if (region === 'europe') {
-        if (!cachedEurope || cachedEurope.expires <= Date.now()) {
-            pendingEurope ||= (async () => {
-                const response = await fetch(EUROPE_JAM_FEED_URL, {
-                    signal: AbortSignal.timeout(10000)
-                });
-                if (!response.ok) throw new Error('European calendar unavailable');
-                const data = await response.json();
-                if (!Array.isArray(data.events)) throw new Error('Invalid European calendar');
-                cachedEurope = { items: data.events, expires: Date.now() + 300000 };
-            })();
-            try {
-                await pendingEurope;
-            } finally {
-                pendingEurope = null;
-            }
+async function loadInternationalItems(fetch) {
+    if (!cachedEurope || cachedEurope.expires <= Date.now()) {
+        pendingEurope ||= (async () => {
+            const response = await fetch(EUROPE_JAM_FEED_URL, {
+                signal: AbortSignal.timeout(10000)
+            });
+            if (!response.ok) throw new Error('European calendar unavailable');
+            const data = await response.json();
+            if (!Array.isArray(data.events)) throw new Error('Invalid European calendar');
+            cachedEurope = { items: data.events, expires: Date.now() + 300000 };
+        })();
+        try {
+            await pendingEurope;
+        } finally {
+            pendingEurope = null;
         }
-        items = cachedEurope.items;
-    } else {
-        const response = await fetch(
-            `/api/jams/american${includePast ? '?includePast=true' : ''}`,
-            {
-                signal: AbortSignal.timeout(includePast ? 50000 : 15000)
-            }
-        );
-        if (!response.ok) throw new Error('American calendar unavailable');
-        const data = await response.json();
-        if (!Array.isArray(data.events)) throw new Error('Invalid American calendar');
-        items = data.events;
     }
-    return items;
+    return cachedEurope.items;
 }
 
-export async function loadInternationalJams(region, fetch) {
-    const events = upcomingInternationalJams(await loadInternationalItems(region, fetch), region);
+export async function loadInternationalJams(fetch) {
+    const events = upcomingInternationalJams(await loadInternationalItems(fetch));
     return Promise.all(events.map(preserveJam));
 }
 
-export async function loadInternationalJam(region, id, fetch) {
+export async function loadInternationalJam(id, fetch) {
     let items;
     try {
-        items = await loadInternationalItems(region, fetch, true);
+        items = await loadInternationalItems(fetch);
     } catch {
-        const archived = await archivedJam(region, id);
+        const archived = await archivedJam('europe', id);
         if (archived && isPastJam(archived)) return archived;
         error(503, 'Jam calendar is temporarily unavailable');
     }
-    const event = items
-        .map((item) => normalizeInternationalJam(item, region))
-        .find((event) => event?.id === id);
+    const event = items.map(normalizeInternationalJam).find((event) => event?.id === id);
     if (!event) {
-        const archived = await archivedJam(region, id);
+        const archived = await archivedJam('europe', id);
         if (archived && isPastJam(archived)) return archived;
         error(404, 'Event not found');
     }
     return preserveJam(event);
 }
 
-const cachedHistory = new Map();
-const pendingHistory = new Map();
-export async function loadPastInternationalJams(region, fetch) {
-    const cached = cachedHistory.get(region);
-    if (cached && cached.expires > Date.now()) return cached.events;
-    if (pendingHistory.has(region)) return pendingHistory.get(region);
-    const request = (async () => {
-        const events = (await loadInternationalItems(region, fetch, true))
-            .map((item) => normalizeInternationalJam(item, region))
+let cachedHistory;
+let pendingHistory;
+export async function loadPastInternationalJams(fetch) {
+    if (cachedHistory && cachedHistory.expires > Date.now()) return cachedHistory.events;
+    if (pendingHistory) return pendingHistory;
+    pendingHistory = (async () => {
+        const events = (await loadInternationalItems(fetch))
+            .map(normalizeInternationalJam)
             .filter((event) => event && isPastJam(event));
-        const preserved = await preserveJamHistory(region, events);
-        cachedHistory.set(region, { events: preserved, expires: Date.now() + 300000 });
+        const preserved = await preserveJamHistory('europe', events);
+        cachedHistory = { events: preserved, expires: Date.now() + 300000 };
         return preserved;
     })();
-    pendingHistory.set(region, request);
     try {
-        return await request;
+        return await pendingHistory;
     } finally {
-        pendingHistory.delete(region);
+        pendingHistory = null;
     }
 }
