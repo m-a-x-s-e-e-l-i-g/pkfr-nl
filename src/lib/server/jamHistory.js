@@ -4,11 +4,11 @@ import { loadPastInternationalJams } from './internationalJams.js';
 import { isPastJam } from '../jamEvents.js';
 
 export async function loadJamHistory(fetch, region = 'all') {
-    const regions = region === 'all' ? ['dutch', 'europe', 'america'] : [region];
+    const regions = region === 'all' ? ['dutch', 'europe'] : [region];
     const results = await Promise.allSettled([
         archivedJams(),
         ...regions.map((source) =>
-            source === 'dutch' ? loadPastDutchJams() : loadPastInternationalJams(source, fetch)
+            source === 'dutch' ? loadPastDutchJams() : loadPastInternationalJams(fetch)
         )
     ]);
     const byId = new Map();

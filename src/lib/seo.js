@@ -33,24 +33,14 @@ export const SEO_PAGES = {
             'Explore upcoming parkour jams and freerunning events across Europe, with dates, locations and details from the international jam calendar.'
         ]
     },
-    '/jams/america': {
-        nl: [
-            'Amerikaanse parkour jams & freerunning events',
-            'Bekijk de American Parkour jamagenda met aankomende parkour- en freerunningevents, datums, locaties en eventdetails.'
-        ],
-        en: [
-            'American Parkour jams & freerunning events',
-            'Browse upcoming parkour and freerunning events shared by American Parkour, with dates, locations and individual event details.'
-        ]
-    },
     '/jams/archive': {
         nl: [
             'Archief van parkour jams & freerunning events',
-            'Bekijk afgelopen parkour jams en freerunning events uit Nederland, Europa en de American Parkour agenda, met oorspronkelijke datums en eventdetails.'
+            'Bekijk afgelopen parkour jams en freerunning events uit de Nederlandse en Europese agenda’s, met oorspronkelijke datums en eventdetails.'
         ],
         en: [
             'Past parkour jams & freerunning events',
-            'Browse past parkour jams and freerunning events from the Netherlands, Europe and the American Parkour calendar, with dates and event details.'
+            'Browse past parkour jams and freerunning events from the Dutch and European calendars, with dates and event details.'
         ]
     },
     '/open-gyms': {

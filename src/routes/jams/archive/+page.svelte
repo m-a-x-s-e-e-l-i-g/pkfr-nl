@@ -2,7 +2,7 @@
     import { t } from 'svelte-i18n';
     import JamsList from '$lib/components/calendar/JamsList.svelte';
     export let data;
-    const regions = ['all', 'dutch', 'europe', 'america'];
+    const regions = ['all', 'dutch', 'europe'];
     const archiveUrl = (page, region = data.region) => {
         const query = new URLSearchParams();
         if (region !== 'all') query.set('region', region);

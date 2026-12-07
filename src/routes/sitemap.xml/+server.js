@@ -10,22 +10,24 @@ export const prerender = false;
 
 export async function GET({ fetch }) {
     try {
-        const sources = await Promise.allSettled([
+        const [dutch, europe, history] = await Promise.allSettled([
             loadJams(),
-            loadInternationalJams('europe', fetch),
-            loadInternationalJams('america', fetch),
+            loadInternationalJams(fetch),
             loadJamHistory(fetch)
         ]);
         if (
-            sources.some((source) => source.status === 'rejected') ||
-            sources[3].value.unavailableSources.length
+            dutch.status === 'rejected' ||
+            europe.status === 'rejected' ||
+            history.status === 'rejected' ||
+            history.value.unavailableSources.length
         )
             return new Response('Sitemap temporarily unavailable', { status: 503 });
         const paths = [
             ...Object.keys(SEO_PAGES),
             ...gymList.map(gymPath),
-            ...sources[3].value.events.map(jamPath),
-            ...sources.slice(0, 3).flatMap((source) => source.value.map(jamPath))
+            ...history.value.events.map(jamPath),
+            ...dutch.value.map(jamPath),
+            ...europe.value.map(jamPath)
         ];
         return new Response(sitemapXml(paths), {
             headers: {

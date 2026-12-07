@@ -42,14 +42,14 @@ test('timed events preserve offsets; international floating clocks resolve known
     assert.equal(structuredEvent(timed).startDate, timed.start);
     const local = {
         ...timed,
-        region: 'america',
+        region: 'europe',
         timeZone: 'UTC',
-        sourceTimeZone: 'America/New_York',
+        sourceTimeZone: 'Europe/Berlin',
         start: '2026-11-01T14:00:00Z',
         end: '2026-11-01T17:00:00Z'
     };
-    assert.equal(structuredEvent(local).startDate, '2026-11-01T19:00:00.000Z');
-    assert.equal(structuredEvent(local).endDate, '2026-11-01T22:00:00.000Z');
+    assert.equal(structuredEvent(local).startDate, '2026-11-01T13:00:00.000Z');
+    assert.equal(structuredEvent(local).endDate, '2026-11-01T16:00:00.000Z');
     assert.equal(
         structuredEvent({ ...local, sourceTimeZone: null }).startDate,
         '2026-11-01T14:00:00'

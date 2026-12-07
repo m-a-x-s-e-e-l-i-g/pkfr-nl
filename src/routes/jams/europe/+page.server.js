@@ -4,7 +4,7 @@ export const prerender = false;
 
 export async function load({ fetch }) {
     try {
-        return { events: await loadInternationalJams('europe', fetch), calendarUnavailable: false };
+        return { events: await loadInternationalJams(fetch), calendarUnavailable: false };
     } catch {
         return { events: [], calendarUnavailable: true };
     }

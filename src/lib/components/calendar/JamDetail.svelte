@@ -18,12 +18,7 @@
     export let event;
     export let now = Date.now();
     $: past = isPastJam(event, new Date(now));
-    $: agendaKey =
-        event.region === 'europe'
-            ? 'jamsEurope'
-            : event.region === 'america'
-              ? 'jamsAmerica'
-              : 'jams';
+    $: agendaKey = event.region === 'europe' ? 'jamsEurope' : 'jams';
 </script>
 
 <a class="back-link" href={jamAgendaPath(event)}
