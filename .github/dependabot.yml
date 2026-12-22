@@ -17,3 +17,6 @@ updates:
           # SvelteKit 3.2 declares a TypeScript 6 peer dependency.
           - dependency-name: 'typescript'
             versions: ['7.x']
+          # svelte-preprocess 6.0.6 requires Sass ^1.26.8.
+          - dependency-name: 'sass'
+            versions: ['2.x']
