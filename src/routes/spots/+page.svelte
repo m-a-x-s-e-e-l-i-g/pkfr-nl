@@ -79,9 +79,9 @@
 	}
 
 	.intro h1 {
-		font: 850 clamp(42px, 6vw, 80px)/1.1 var(--primaryFont) !important;
+		font: 800 clamp(42px, 6vw, 80px)/1.1 var(--primaryFont) !important;
 		color: white;
-		letter-spacing: -.055em;
+		letter-spacing: -.025em;
 		margin: 14px 0;
 		padding: 0;
 	}
@@ -173,6 +173,10 @@
 		font: 600 15px/1.4 var(--primaryFont);
 	}
 	a.citylegends { color: var(--color-muted-foreground); font-size: 14px; margin-top: 8px; }
+
+	@media (width >= 60rem) {
+		:global(main.main-content):has(> .spotlight) { margin-top: 0; padding-top: 40px; }
+	}
 
 	@media (width < 60rem) {
 		.spotlight { margin-top: 10px; }
