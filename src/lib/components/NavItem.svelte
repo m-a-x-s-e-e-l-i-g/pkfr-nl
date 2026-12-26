@@ -2,22 +2,18 @@
 	import { currentPage, isMenuOpen } from '$lib/assets/js/store'
 
 	let { href, children } = $props();
-	const isExternal = href?.startsWith('http');
+	const isExternal = $derived(href?.startsWith('http'));
 
 	let isCurrentPage = $derived($currentPage.startsWith(href))
 
-	const maybeCloseMenu = () => {
-		if (href != $currentPage) {
-			isMenuOpen.set(false)
-		}
-	}
+	const closeMenu = () => isMenuOpen.set(false)
 </script>
 
 
 <li>
 	<a
 		href={href}
-		onclick={maybeCloseMenu}
+		onclick={closeMenu}
 		class:active={isCurrentPage}
 		aria-current={isCurrentPage ? 'page' : false}
 		target={isExternal ? '_blank' : undefined}

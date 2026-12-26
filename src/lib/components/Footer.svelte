@@ -222,4 +222,24 @@
 	.github-link:hover {
 		color: var(--color-primary);
 	}
+
+	@media (width < 60rem) {
+		.footer { padding: 24px 16px; }
+		.footer-content { gap: 12px; padding-bottom: 12px; }
+		.footer-tagline { font-size: 14px; }
+		.footer-nav :global(.main-nav ul) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0;
+		}
+		.footer-nav :global(.main-nav li) { margin: 0; }
+		.footer-nav :global(.main-nav a) {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			min-height: 44px;
+			font-size: 14px;
+		}
+		.footer-links { display: none; }
+	}
 </style>

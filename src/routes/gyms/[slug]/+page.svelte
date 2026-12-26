@@ -44,7 +44,8 @@
         <a class="address-link" href="#visit"><MapPin size={18} /> {gym.address}</a>
         <div class="hero-actions">
             <a class="button" href={gym.website} target="_blank" rel="noopener noreferrer">
-                {$t('gymDetails.officialWebsite')}
+                <span class="desktop-only">{$t('gymDetails.officialWebsite')}</span>
+                <span class="mobile-only">{$t('mobile.site')}</span>
                 <ArrowUpRight size={18} />
             </a>
             {#if !gym.locationUnconfirmed}
@@ -54,10 +55,12 @@
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    {$t('gymDetails.directions')}
+                    <span class="desktop-only">{$t('gymDetails.directions')}</span>
+                    <span class="mobile-only">{$t('mobile.directions')}</span>
                     <ArrowUpRight size={16} />
                 </a>
             {/if}
+            <a class="mobile-only session-link" href="#sessions-title">{$t('mobile.sessions')} ↓</a>
         </div>
     </header>
 
@@ -229,6 +232,7 @@
 </article>
 
 <style>
+    .hero-actions .session-link { display: none; }
     .gym-breadcrumb {
         display: flex;
         align-items: center;
@@ -575,5 +579,44 @@
             align-items: start;
             flex-wrap: wrap;
         }
+    }
+    @media (width < 60rem) {
+        .gym-breadcrumb { gap: 8px; margin: 0 0 6px; font-size: 14px; }
+        .gym-breadcrumb a { min-height: 44px; color: var(--color-primary); }
+        .gym-detail, .gym-body { gap: 18px; overflow-wrap: anywhere; }
+        .gym-header { display: flex; flex-direction: column; min-width: 0; }
+        .gym-header h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px) !important; }
+        .eyebrow { display: none; }
+        .address-link { font-size: 15px; line-height: 1.4; min-height: 44px; }
+        .address-link :global(svg) { flex-shrink: 0; fill: none; }
+        .hero-actions { margin-top: 10px; gap: 8px; }
+        .hero-actions a, .hero-actions .button {
+            flex: 1 1 auto;
+            width: auto;
+            padding: 10px 6px;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            background: var(--color-muted);
+            color: var(--color-primary);
+            font: 600 14px/1.4 var(--primaryFont);
+            border: 0;
+            border-radius: 8px;
+            text-decoration: none;
+            min-height: 44px;
+        }
+        .hero-actions .button { background: var(--color-primary); color: var(--color-primary-foreground); }
+        .hero-actions :global(svg) { display: none; }
+        .hero-actions a.session-link { display: inline-flex; }
+        .gym-intro { order: 1; margin: 14px 0 0; font-size: 16px; line-height: 1.5; }
+        .photo-picker { padding: 8px 0; }
+        .photo-picker button { flex-basis: 68px; }
+        .gym-detail h2 { font-size: 21px !important; margin-bottom: 10px; }
+        .session-list li { padding: 12px 0; gap: 10px; grid-template-columns: 102px minmax(0,1fr); }
+        .session-date span { font-size: 14px; }
+        .sessions { margin-top: 20px; }
+        .visit { padding: 16px; }
+        .sources a, .session-name a, .text-link, .section-heading a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+        .nearby .section-heading { align-items: center; gap: 4px; }
     }
 </style>

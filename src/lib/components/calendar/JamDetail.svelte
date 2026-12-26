@@ -337,35 +337,29 @@
         outline: 3px solid var(--color-primary);
         outline-offset: 4px;
     }
-    @media (max-width: 48rem) {
-        .event-heading {
-            grid-template-columns: 5rem minmax(0, 1fr);
-            gap: 1rem;
-            padding-bottom: 1.5rem;
-        }
-        .date-poster {
-            padding: 1rem 0.25rem;
-        }
-        .date-poster strong {
-            font-size: 2.75rem;
-        }
-        .date-poster span {
-            font-size: 0.625rem;
-        }
-        .heading-copy h1 {
-            font-size: 1.5rem !important;
-            margin-block: 0.5rem;
-        }
-        .heading-copy p {
-            font-size: 0.875rem;
-        }
-        .event-body {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 2rem;
-            padding-top: 1.5rem;
-        }
-        .event-practical {
-            grid-row: 1;
-        }
+    @media (width < 60rem) {
+        .event-practical { grid-row: 1; }
+        .event-body { grid-template-columns: minmax(0, 1fr); }
+        .back-link, .map-link, .source-link { min-height: 44px; margin: 0; font-size: 14px; }
+        .back-link { color: var(--color-primary); }
+        .past-event { margin: 4px 0 14px; padding: 10px 14px; gap: 0; }
+        .past-event h2 { margin: 0; font-size: 17px !important; }
+        .past-event p, .eyebrow, dl > div:first-child, .event-practical h2 { display: none; }
+        .event-heading { gap: 12px; grid-template-columns: 76px minmax(0, 1fr); padding: 8px 0 16px; }
+        .date-poster { padding: 10px 2px; gap: 4px; }
+        .date-poster strong { font-size: 32px; }
+        .date-poster span { font-size: 11px; }
+        .heading-copy h1 { font-size: clamp(21px, 5.7vw, 28px) !important; margin: 0 0 6px; }
+        .heading-copy p { font-size: 14px; line-height: 1.4; }
+        .event-body { padding-top: 14px; gap: 16px; }
+        .event-practical { padding: 0; border: 0; background: transparent; }
+        dl { gap: 12px; }
+        dt { font-size: 14px; margin-bottom: 2px; }
+        dd { font-size: 16px; line-height: 1.45; }
+        .time-zone { font-size: 13px; }
+        .map-link { font-weight: 600; }
+        .calendar-button { margin: 4px 0; padding: 12px; font-size: 15px; }
+        .event-body h2 { margin-bottom: 10px; font-size: 21px !important; }
+        .description-content, .description-content :global(p) { font-size: 16px; line-height: 1.6; }
     }
 </style>

@@ -56,11 +56,11 @@ export const SEO_PAGES = {
     '/spots': {
         nl: [
             'Parkour & freerunning spots in Nederland',
-            'Vind parkour- en freerunningspots met kaarten van de community, spotapps en indoor trainingslocaties in Nederland.'
+            'Vind parkour- en freerunningspots op Parkour.Spot. Bekijk foto’s van spots bij jou in de buurt en ontdek indoor gyms in Nederland.'
         ],
         en: [
             'Parkour & freerunning spots in the Netherlands',
-            'Find parkour and freerunning spots through community maps, spot apps and indoor training locations in the Netherlands.'
+            'Find parkour and freerunning spots on Parkour.Spot. See photos of spots near you and discover indoor gyms in the Netherlands.'
         ]
     },
     '/links': {

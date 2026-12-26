@@ -94,3 +94,12 @@ export function openGymTime(event, language = 'nl') {
     const time = jamTime(event, language);
     return event.end === event.dayEnd ? time.replace(/00:00$/, '24:00') : time;
 }
+
+export function filterOpenGymDay(day, query) {
+    const term = query.trim().toLowerCase();
+    if (!term) return day;
+    const events = day.events.filter(({ title, location }) =>
+        [title, location].some((value) => value.toLowerCase().includes(term))
+    );
+    return { ...day, events };
+}

@@ -1,50 +1,28 @@
 <script>
+  import { jumpDistance } from '$lib/jumpDistance';
+  import { t, locale } from 'svelte-i18n';
   import { myShoeSize, friendShoeSize } from '$lib/stores/settings';
 
   const heroPhoto = '/images/hero-images/7838e054-88de-4896-8fca-f80f125a7aa5_rw_1920.webp';
 
-    // Reactive variables
-    let myMeasuredDistance = 10; // distance in steps
-    let friendMeasuredDistance = 0; // distance in steps
-    let lastUpdated = 'my'; // Track the last updated field
+  let steps = 10;
+  let lastUpdated = 'my';
+  $: result = jumpDistance($myShoeSize, $friendShoeSize, steps, lastUpdated);
+  $: myMeasuredDistance = lastUpdated === 'my' ? steps : result?.otherSteps;
+  $: friendMeasuredDistance = lastUpdated === 'friend' ? steps : result?.otherSteps;
 
-    // Conversion function: Shoe size to foot length in CM (Paris point system)
-    const shoeSizeToFootLength = (size) => size * 0.666;
-
-    // Conversion for distance in steps to meters
-    const stepsToMeters = (steps) => steps * shoeSizeToFootLength($myShoeSize) * 0.01;
-
-    // Conversion for distance in steps to stoeptegels
-    const stepsToStoeptegels = (steps) => steps * shoeSizeToFootLength($myShoeSize) * 0.01 / 0.3;
-
-    // Conversion for distance in steps to footbags
-    const stepsToFootbags = (steps) => steps * shoeSizeToFootLength($myShoeSize) * 0.01 / 0.05715;
-
-    // Helper function to round to the nearest half
-    const roundToNearestHalf = (value) => Math.round(value * 2) / 2;
-
-    // Reactive calculations
-    $: myFootLength = shoeSizeToFootLength($myShoeSize);
-    $: friendFootLength = shoeSizeToFootLength($friendShoeSize);
-
-    $: if (lastUpdated === 'my' && myMeasuredDistance !== 0) {
-        friendMeasuredDistance = roundToNearestHalf((myFootLength / friendFootLength) * myMeasuredDistance);
-    } else if (lastUpdated === 'friend' && friendMeasuredDistance !== 0) {
-        myMeasuredDistance = roundToNearestHalf((friendFootLength / myFootLength) * friendMeasuredDistance);
-    }
-
-    function updateMyDistance(value) {
-      myMeasuredDistance = Number(value);
-        lastUpdated = 'my';
-    }
-
-    function updateFriendDistance(value) {
-      friendMeasuredDistance = Number(value);
-        lastUpdated = 'friend';
-    }
+  function updateDistance(value, source) {
+    steps = value === '' ? undefined : Number(value);
+    lastUpdated = source;
+  }
 </script>
 
-<section class="page-hero" style={`--hero-photo: url("${heroPhoto}")`}>
+<div class="mobile-only mobile-heading">
+    <h1>{$t('mobile.distance')}</h1>
+    <a href="/tools">{$t('nav.tools')} →</a>
+</div>
+
+<section class="page-hero desktop-only" style={`--hero-photo: url("${heroPhoto}")`}>
   <div class="hero-content">
     <span class="hero-badge">🧮 Tool</span>
     <h1>Distance Analyzer 5000™</h1>
@@ -57,21 +35,22 @@
   </div>
 </section>
 
+<p class="mobile-only instructions">{$t('mobile.calculate')}</p>
 <section class="content-section">
   <div class="converter-grid">
     <div class="converter-card">
-      <h2>Mine</h2>
+      <h2>{$t('mobile.mine')}</h2>
       <div class="fields">
         <label class="field">
-          <span class="label">Shoe size</span>
-          <input type="number" bind:value={$myShoeSize} class="input" step="0.5" min="30" max="50" required />
+          <span class="label">{$t('mobile.size')}</span>
+          <input type="number" inputmode="decimal" bind:value={$myShoeSize} class="input" step="0.5" min="30" max="50" required />
         </label>
         <label class="field">
-          <span class="label">Number of steps</span>
+          <span class="label">{$t('mobile.steps')}</span>
           <input
-            type="number"
+            type="number" inputmode="decimal"
             value={myMeasuredDistance}
-            oninput={(e) => updateMyDistance(e.currentTarget.value)}
+            oninput={(e) => updateDistance(e.currentTarget.value, 'my')}
             class="input"
             step="0.5"
             min="1"
@@ -83,18 +62,18 @@
     </div>
 
     <div class="converter-card">
-      <h2>Friend</h2>
+      <h2>{$t('mobile.friend')}</h2>
       <div class="fields">
         <label class="field">
-          <span class="label">Shoe size</span>
-          <input type="number" bind:value={$friendShoeSize} class="input" step="0.5" min="30" max="50" required />
+          <span class="label">{$t('mobile.size')}</span>
+          <input type="number" inputmode="decimal" bind:value={$friendShoeSize} class="input" step="0.5" min="30" max="50" required />
         </label>
         <label class="field">
-          <span class="label">Number of steps</span>
+          <span class="label">{$t('mobile.steps')}</span>
           <input
-            type="number"
+            type="number" inputmode="decimal"
             value={friendMeasuredDistance}
-            oninput={(e) => updateFriendDistance(e.currentTarget.value)}
+            oninput={(e) => updateDistance(e.currentTarget.value, 'friend')}
             class="input"
             step="0.5"
             min="1"
@@ -108,17 +87,14 @@
 </section>
 
 <section class="content-section">
-  <div class="results-card">
-    <h2>Results</h2>
-    <p>
-      Distance: <strong>{stepsToMeters(myMeasuredDistance).toFixed(2)}</strong> meters.
-    </p>
-    <p>
-      That's <strong>{roundToNearestHalf(stepsToStoeptegels(myMeasuredDistance))}</strong> sidewalk tiles.
-    </p>
-    <p>
-      Or <strong>{roundToNearestHalf(stepsToFootbags(myMeasuredDistance))}</strong> hacky sacks.
-    </p>
+  <div class="results-card" aria-live="polite">
+    <h2>{$t('mobile.result')}</h2>
+    {#if result}
+      <p class="measurement"><strong>{result.metres.toLocaleString($locale, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong> {$t('mobile.meters')}</p>
+      <p>{result.tiles.toLocaleString($locale)} {$t('mobile.tiles')} · {result.bags.toLocaleString($locale)} {$t('mobile.bags')}</p>
+    {:else}
+      <p>{$t('mobile.invalid')}</p>
+    {/if}
   </div>
 </section>
 
@@ -260,5 +236,32 @@
   .label {
     font-weight: 700;
     color: var(--color-foreground);
+  }
+
+  @media (width < 60rem) {
+    .instructions { margin: 0 0 14px; color: var(--color-muted-foreground); font-size: 15px; line-height: 1.4; }
+    .content-section { margin: 0 0 18px; }
+    .converter-grid { gap: 12px; grid-template-columns: minmax(0, 1fr); }
+    .converter-card { padding: 0; border: 0; background: transparent; }
+    .converter-card h2, .results-card h2 { font: 700 17px/1.3 var(--primaryFont) !important; color: var(--color-foreground); margin: 0; }
+    .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+    .field { min-width: 0; gap: 4px; }
+    .label { font-size: 14px; color: var(--color-muted-foreground); font-weight: 500; }
+    .input { min-width: 0; font-size: 18px; height: 46px; }
+    .results-card { padding: 14px; border-radius: 12px; }
+    .results-card p { margin: 4px 0 0; font-size: 15px; line-height: 1.4; }
+    .measurement strong { color: var(--color-primary); font-size: 26px; font-variant-numeric: tabular-nums; }
+  }
+
+  @media (width < 60rem) and (height <= 620px) {
+    .instructions { display: none; }
+    .content-section { margin-bottom: 10px; }
+    .converter-grid { gap: 8px; }
+    .results-card { padding: 10px; }
+    .results-card h2 { display: none; }
+    .results-card p { margin: 0; }
+  }
+  @media (580px <= width < 60rem) {
+    .converter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   }
 </style>

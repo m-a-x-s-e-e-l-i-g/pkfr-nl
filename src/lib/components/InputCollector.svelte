@@ -127,7 +127,7 @@
 
 					<div class="form-field">
 						<label class="form-label" for="jamDescription">{$t('forms.jam.description')}</label>
-						<input class="input" type="text" id="jamDescription" name="jamDescription" bind:value={jamDescription} />
+						<textarea class="textarea" id="jamDescription" name="jamDescription" rows="3" bind:value={jamDescription}></textarea>
 					</div>
 
 					<div class="form-field">
@@ -204,6 +204,7 @@
 						class="input"
 						type="text"
 						name="messageInput"
+						aria-label={$t('forms.messagePlaceholder')}
 						bind:value={messageInput}
 						placeholder={$t('forms.messagePlaceholder')}
 					/>
@@ -220,5 +221,22 @@
 	.formWrapper {
 		max-width: 56rem;
 		margin: 0 auto;
+	}
+
+	@media (width < 60rem) {
+		.formWrapper .form-field { min-width: 0; }
+		.formWrapper :is(input, select, textarea) {
+			display: block;
+			width: 100%;
+			min-width: 0;
+			max-width: 100%;
+			min-height: 48px;
+			font-size: 16px;
+			padding: 10px;
+			line-height: 1.4;
+		}
+		.formWrapper textarea { min-height: 94px; }
+		.formWrapper label { font-size: 15px; }
+		.formWrapper button { width: 100%; margin: 0; }
 	}
 </style>

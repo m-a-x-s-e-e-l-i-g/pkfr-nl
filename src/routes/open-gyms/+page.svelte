@@ -1,4 +1,7 @@
 <script>
+	import { afterNavigate } from '$app/navigation';
+	import { MediaQuery } from 'svelte/reactivity';
+	import { filterOpenGymDay } from '$lib/openGymSchedule';
 	import InputCollector from '$lib/components/InputCollector.svelte';
 	import { page } from '$app/state';
 	import OpenGymsShortList from '$lib/components/calendar/OpenGymsShortList.svelte';
@@ -12,10 +15,24 @@
 
 	const heroPhoto = '/images/gyms/progression-academy/progression-academy-purmerend-3.jpg';
 	let { data } = $props();
+
+	// Keep the full week in server HTML and when switching back to desktop.
+	const mobile = new MediaQuery('(width < 60rem)', false);
+	let query = $state('');
+	let selected = $state(0);
+	afterNavigate(() => { selected = 0; });
+	let picker = $derived(mobile.current && !data.openGymUnavailable);
+	let days = $derived(picker
+		? [filterOpenGymDay(data.openGymDays[selected], query)]
+		: data.openGymDays);
 </script>
 
+<div class="mobile-only mobile-heading">
+	<h1>{$t('nav.openGyms')}</h1>
+	<a href="/tools/gym-finder">Gym Finder →</a>
+</div>
 
-<section class="page-hero" style={`--hero-photo: url("${heroPhoto}")`}>
+<section class="page-hero desktop-only" style={`--hero-photo: url("${heroPhoto}")`}>
 	<div class="hero-content">
 		<span class="hero-badge">🏋️ Training</span>
 		<h1>{$t('openGyms.heading')}</h1>
@@ -24,7 +41,7 @@
 </section>
 
 <section class="content-section">
-	<div class="grid gap-6">
+	<div class="grid gap-6 gym-content">
 		<ToolCard
 			href="/tools/gym-finder"
 			name={$t('tools.gymFinder.name')}
@@ -33,19 +50,40 @@
 			color="green"
 		/>
 
-		<div class="section-card">
-			<h2>{$t('openGymSchedule.weekTitle')}</h2>
-			<p class="schedule-range">
-				{jamDate({ start: data.openGymDays[0].date, allDay: true }, $locale, { day: 'numeric', month: 'long' })}
-				– {jamDate({ start: data.openGymDays.at(-1).date, allDay: true }, $locale, { day: 'numeric', month: 'long', year: 'numeric' })}
-			</p>
-			<nav class="week-navigation" aria-label={$t('openGymSchedule.navigation')}>
-				{#if data.week > -52}<a class="button-secondary" href={`?week=${data.week - 1}`}>← {$t('openGymSchedule.previousWeek')}</a>{/if}
-				{#if data.week !== 0}<a class="button-secondary" href="/open-gyms">{$t('openGymSchedule.today')}</a>{/if}
-				{#if data.week < 52}<a class="button-secondary" href={`?week=${data.week + 1}`}>{$t('openGymSchedule.nextWeek')} →</a>{/if}
-			</nav>
-			<OpenGymsShortList days={data.openGymDays} unavailable={data.openGymUnavailable} relativeDays={data.week === 0} />
+		<div class="section-card week">
+			<h2 class="desktop-only">{$t('openGymSchedule.weekTitle')}</h2>
+			{#if picker}
+				<input class="input gym-search" type="search" bind:value={query}
+					aria-label={$t('openGymSchedule.search')} placeholder={$t('openGymSchedule.search')} />
+				<div class="days" role="group" aria-label={$t('openGymSchedule.dayPicker')}>
+					{#each data.openGymDays as day, index (day.date)}
+						{@const date = { start: day.date, allDay: true }}
+						<button type="button" aria-pressed={selected === index} onclick={() => selected = index}
+							aria-label={jamDate(date, $locale, {weekday: 'long', day: 'numeric', month: 'long'})}>
+							<span>{jamDate(date, $locale, {weekday: 'short'})}</span>
+							{jamDate(date, $locale, {day: 'numeric'})}
+						</button>
+					{/each}
+				</div>
+			{/if}
+			<div class="week-controls">
+				<p class="schedule-range">
+					{jamDate({ start: data.openGymDays[0].date, allDay: true }, $locale, { day: 'numeric', month: 'long' })}
+					– {jamDate({ start: data.openGymDays.at(-1).date, allDay: true }, $locale, { day: 'numeric', month: 'long', year: 'numeric' })}
+				</p>
+				<nav class="week-navigation" aria-label={$t('openGymSchedule.navigation')}>
+					{#if data.week > -52}<a class="button-secondary" href={`?week=${data.week - 1}`}>← {$t('openGymSchedule.previousWeek')}</a>{/if}
+					{#if data.week !== 0}<a class="button-secondary" href="/open-gyms">{$t('openGymSchedule.today')}</a>{/if}
+					{#if data.week < 52}<a class="button-secondary" href={`?week=${data.week + 1}`}>{$t('openGymSchedule.nextWeek')} →</a>{/if}
+				</nav>
+			</div>
+			<div aria-live="polite">
+				<OpenGymsShortList {days} unavailable={data.openGymUnavailable}
+					relativeDays={data.week === 0} dayOffset={picker ? selected : 0}
+					searching={picker && !!query.trim()} />
+			</div>
 
+			<a href="#submit-session" class="mobile-only submit-session">{$t('mobile.addGym')} ↓</a>
 			<div class="calendar-actions">
 				<a
 					href="https://calendar.google.com/calendar/?cid=MmY0OWI4ZDM0Njk2ZTI3YWE1MDhhNGM2NjllNDUzM2M3NGMxMWFlNGU1ZmZjOWRjNDhjZDVjMDZkMGEwM2NiM0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t"
@@ -81,7 +119,7 @@
 	</div>
 </section>
 
-<section class="content-section">
+<section class="content-section" id="submit-session">
 	<div class="section-card">
 		<h2>{$t('openGyms.submitTitle')}</h2>
 		<InputCollector pagePath={page.url.pathname}/>
@@ -276,5 +314,47 @@
 			font-size: 0.75rem;
 			line-height: 1.2;
 		}
+	}
+
+	@media (width < 60rem) {
+		.gym-content > :global(.tool-card) { display: none; }
+		.section-card.week {
+			display: flex;
+			flex-direction: column;
+			padding: 0;
+			background: transparent;
+			border: 0;
+			min-width: 0;
+		}
+		.gym-search {
+			width: 100%;
+			min-height: 48px;
+			font-size: 16px;
+			padding: 0 14px;
+		}
+		.days {
+			display: grid;
+			grid-template-columns: repeat(7, minmax(0, 1fr));
+			gap: 2px;
+			margin: 12px 0 6px;
+		}
+		.days button {
+			min-height: 54px;
+			font: 600 15px/1.5 var(--primaryFont);
+			color: var(--color-foreground);
+			border-radius: 8px;
+			cursor: pointer;
+		}
+		.days span { display: block; font-size: 12px; text-transform: uppercase; }
+		.days button[aria-pressed="true"] {
+			background: var(--color-primary);
+			color: var(--color-primary-foreground);
+		}
+		.week-controls { order: 1; margin-top: 20px; }
+		.submit-session { order: 2; align-self: center; font-size: 15px; padding: 12px; color: var(--color-primary); }
+		.calendar-actions { order: 3; }
+		.schedule-range { font-size: 15px; margin: 0; }
+		.week-navigation { margin: 8px 0; gap: 8px; }
+		.week-navigation a { font-size: 14px; min-height: 44px; }
 	}
 </style>

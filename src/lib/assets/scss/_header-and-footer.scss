@@ -95,7 +95,7 @@ header {
             outline-offset: 2px;
         }
 
-        @media (min-width: vars.$smMin) {
+        @media (min-width: 60rem) {
             display: none;
         }
     }
@@ -176,7 +176,7 @@ header {
             right: 1.5rem;
         }
 
-        @media (min-width: vars.$smMin) {
+        @media (min-width: 60rem) {
             opacity: 1;
             transform: none;
             position: unset;

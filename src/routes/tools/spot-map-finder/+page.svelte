@@ -7,7 +7,12 @@
   const heroPhoto = '/images/hero-images/bd927f92-c9c2-4b92-9a82-27be84699571_rw_1920.webp';
 </script>
 
-<section class="page-hero" style={`--hero-photo: url("${heroPhoto}")`}>
+<div class="mobile-only mobile-heading">
+    <h1>{$t('spots.maps')}</h1>
+    <a href="#add-map">{$t('mobile.addMap')} ↓</a>
+</div>
+
+<section class="page-hero desktop-only" style={`--hero-photo: url("${heroPhoto}")`}>
   <div class="hero-content">
     <span class="hero-badge">🗺️ Tool</span>
     <h1>{$t('tools.spotMapFinder.heading')}</h1>
@@ -16,7 +21,7 @@
 </section>
 
 <section class="content-section">
-  <div class="tool-card">
+  <div class="tool-card finder">
     <div class="tool-card-content">
       <PlacelistFilter />
     </div>
@@ -24,7 +29,7 @@
 </section>
 
 <section class="content-section">
-  <div class="tool-card">
+  <div class="tool-card" id="add-map">
     <div class="tool-card-content">
       <h2>{$t('tools.spotMapFinder.addMapTitle')}</h2>
       <p>{$t('tools.spotMapFinder.addMapDescription')}</p>
@@ -147,6 +152,13 @@
 
   .tool-card-content h2 {
     margin-top: 0;
+  }
+
+  @media (width < 60rem) {
+    .tool-card.finder { background: transparent; padding: 0; border: 0; }
+    #add-map { padding: 16px; }
+    #add-map h2 { font-size: 21px !important; margin: 0 0 12px; }
+    #add-map p { font-size: 16px; line-height: 1.5; }
   }
 </style>
 

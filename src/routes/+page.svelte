@@ -10,7 +10,10 @@
 
 <!-- Hero Section -->
 <section class="home-hero mb-12" style={`--hero-photo: url("${heroPhoto}")`}>
-	<div class="home-hero-inner">
+	<div class="mobile-only">
+		<h1><small>{$t('home.country')}</small>Parkour &amp;<br />freerunning</h1>
+	</div>
+	<div class="home-hero-inner desktop-only">
 		<div class="grid gap-8 md:grid-cols-12 md:items-center">
 			<div class="md:col-span-7">
 				<span class="badge mb-4">Parkour & Freerunning</span>
@@ -64,21 +67,24 @@
 </section>
 
 <!-- Events Section -->
-<section class="section">
+<section class="section home-agenda">
 	<div class="section-header">
-		<h2>{$t('jams.upcomingTitle')}</h2>
-		<a href="/jams" class="text-sm font-medium text-primary hover:text-primary/80">{$t('common.viewAll')} →</a>
+		<h2><span class="desktop-only">{$t('jams.upcomingTitle')}</span><span class="mobile-only">{$t('home.nextJam')}</span></h2>
+		<a href="/jams" class="text-sm font-medium text-primary hover:text-primary/80"><span class="desktop-only">{$t('common.viewAll')} →</span><span class="mobile-only">{$t('home.allJams')} →</span></a>
 	</div>
 	<JamsList events={data.events} calendarUnavailable={data.calendarUnavailable} />
 </section>
 
 <!-- Open Gyms Section -->
-<section class="section">
+<section class="section home-agenda">
 	<div class="section-header">
-		<h2>{$t('home.upcomingOpenGyms')}</h2>
+		<h2><span class="desktop-only">{$t('home.upcomingOpenGyms')}</span><span class="mobile-only">{$t('home.todayGyms')}</span></h2>
 		<a href="/open-gyms" class="text-sm font-medium text-primary hover:text-primary/80">{$t('common.viewAll')} →</a>
 	</div>
-	<OpenGymsShortList days={data.openGymDays} unavailable={data.openGymUnavailable} />
+	<OpenGymsShortList preview days={data.openGymDays} unavailable={data.openGymUnavailable} />
+	{#if !data.openGymUnavailable}
+		<a class="mobile-only" href="/open-gyms">{$t('home.week')} →</a>
+	{/if}
 </section>
 
 <!-- Community Section -->
@@ -285,5 +291,66 @@
 	.home-hero-link:hover .home-hero-link-arrow {
 		transform: translateX(3px);
 		color: var(--color-primary);
+	}
+
+	@media (width < 60rem) {
+		.home-hero {
+			margin: 0 -16px;
+			border: none;
+			border-radius: 0;
+			background: linear-gradient(90deg, transparent 28%, #091326a6 56%, #08122bcc),
+				var(--hero-photo) center 44% / cover;
+		}
+		.home-hero::before, .home-hero::after { display: none; }
+		.home-hero h1 {
+			margin: 0 0 0 auto;
+			padding: 10px 0;
+			width: 48%;
+			min-height: clamp(125px, 38vw, 220px);
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			color: white;
+			font-size: clamp(21px, 6.4vw, 36px) !important;
+			line-height: 1.08;
+			letter-spacing: -.035em;
+		}
+		.home-hero small {
+			margin-bottom: 5px;
+			font: 700 11px/1.4 var(--primaryFont);
+			text-transform: uppercase;
+			letter-spacing: .1em;
+		}
+		.home-agenda { margin: 12px 0 0; }
+		.home-agenda .section-header { align-items: center; gap: 6px; margin: 0; }
+		.home-agenda h2 {
+			margin: 0;
+			font-size: clamp(18px, 5.5vw, 24px) !important;
+			letter-spacing: -.03em;
+			color: var(--color-foreground);
+		}
+		.home-agenda a {
+			padding: 12px 0;
+			font: 600 14px/20px var(--primaryFont);
+			color: var(--color-primary);
+			white-space: nowrap;
+			text-decoration: none;
+		}
+	}
+	@media (width < 60rem) and (height <= 620px) {
+		.home-hero { background-position: center 33%; }
+		.home-hero h1 { min-height: 105px; }
+		.home-agenda { margin-top: 4px; }
+	}
+	@media (width < 60rem) and (height < 480px) {
+		.home-hero {
+			background-image: linear-gradient(90deg, transparent min(26vw, 180px), #111c34 min(55vw, 350px)),
+				var(--hero-photo);
+			background-position: center, left 29%;
+			background-size: cover, min(55%, 350px) auto;
+			background-color: #111c34;
+			background-repeat: no-repeat;
+		}
+		.home-hero h1 { width: 44%; min-height: 88px; font-size: 24px !important; }
 	}
 </style>

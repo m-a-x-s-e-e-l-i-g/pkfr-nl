@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { openGymDays, groupOpenGyms, openGymTime } from '../src/lib/openGymSchedule.js';
+import { filterOpenGymDay, openGymDays, groupOpenGyms, openGymTime } from '../src/lib/openGymSchedule.js';
 
 test('today and tomorrow follow Amsterdam midnight, independent of the host timezone', () => {
     const days = openGymDays(new Date('2026-10-06T22:01:00Z'));
@@ -53,4 +53,16 @@ test('overnight sessions appear on both days; exclusive ends and cancelled event
         groupOpenGyms([], days).map((day) => day.events),
         [[], []]
     );
+});
+
+test('mobile search filters a single day by gym or address without changing the schedule', () => {
+    const west = { title: 'RUSH World West', location: 'Schiehaven 15b, Rotterdam' };
+    const south = { title: 'RUSH World Zuid', location: 'Koperslagerstraat, Rotterdam' };
+    const unknown = { title: 'Other gym', location: '' };
+    const day = { date: '2026-12-26', events: [west, south, unknown] };
+    assert.deepEqual(filterOpenGymDay(day, '  ROTTERDAM ').events, [west, south]);
+    assert.deepEqual(filterOpenGymDay(day, 'west').events, [west]);
+    assert.deepEqual(filterOpenGymDay(day, 'Utrecht'), { date: day.date, events: [] });
+    assert.equal(filterOpenGymDay(day, '  '), day);
+    assert.deepEqual(day.events, [west, south, unknown]);
 });

@@ -298,4 +298,38 @@
             transition: none;
         }
     }
+    @media (width < 60rem) {
+        .jam-agenda { gap: 20px; }
+        .month-events { gap: 0; }
+        .month-heading { margin: 8px 0 0; font-size: 13px !important; }
+        .jam-entry {
+            grid-template-columns: 55px minmax(0, 1fr);
+            gap: 14px;
+            padding: 14px 0;
+            align-items: center;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--color-border);
+            border-radius: 0;
+        }
+        .date-stamp { padding: 7px 0; gap: 0; }
+        .date-day { font-size: 26px; }
+        .date-month, .date-weekday { font-size: 11px; font-weight: 600; }
+        .entry-content { gap: 4px; }
+        .entry-content h4, .next-jam h4 {
+            font-family: var(--primaryFont);
+            font-size: 17px !important;
+            letter-spacing: -.02em;
+        }
+        .event-meta {
+            flex-direction: column;
+            gap: 3px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .event-meta span:nth-last-child(2) { color: var(--color-primary); font-weight: 600; }
+        .event-meta :global(svg), .detail-link, .event-excerpt, .next-label,
+        :global(.home-agenda) .month-heading { display: none; }
+        :global(.home-agenda) .jam-entry { padding-top: 7px; }
+    }
 </style>
