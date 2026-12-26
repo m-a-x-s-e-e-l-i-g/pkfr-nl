@@ -96,20 +96,14 @@
     },
     "spots": {
         "maps": "Spotkaarten",
-        "title": "Spots",
-        "description": "Parkour spots vinden kan tijd kosten, behalve als je al weet waar ze zijn! Je vind hier apps, kaarten en lijsten die goed zijn voor spots in Nederland. Zoek je liever iets binnen, probeer dan de <a href=\"/tools/gym-finder\">Gym Finder</a>.",
-        "parkourSpotTitle": "Parkour.Spot",
-        "parkourSpotDescription": "Parkour.Spot is de ultieme community-gedreven spotcollectie — 28.000+ locaties gesynchroniseerd met openbare kaarten en herwonnen uit oude bronnen. Spots kun je categoriseren en raten. Open-source, constant groeiend, en gemaakt door Ward Weistra — absolute fucking legend.",
-        "parkourSpotButton": "Bekijk Parkour.Spot",
-        "spotMapsTitle": "Spot kaarten van freerunners",
-        "spotMapsDescription": "Uitstekende parkour spot kaarten van Nederlandse freerunners. Deze kaarten helpen je snel lokale spots te vinden en zijn ideaal voor iedereen die nieuwe trainingsplekken zoekt. Heb jij zelf een spot map van jouw regio? Deel hem gerust via de knop hieronder!",
-        "shareSpotList": "Deel jouw spot lijst hier!",
-        "indoorSpotsTitle": "Indoor spots (gyms)",
-        "indoorSpotsDescription": "Het is niet altijd lekker weer, en covered spots zijn schaars! Binnen trainen is dan wel heel erg fijn. Gebruik de <a href=\"/tools/gym-finder\">Gym Finder</a> om de dichtstbijzijnde freerun gyms te vinden.",
-        "findGym": "Zoek een gym",
-        "cityLegendsTitle": "CityLegends",
-        "cityLegendsDescription": "CityLegends is een OK app om spots te vinden. Bij de spots kun je clips bekijken of plaatsen. Je kunt met je clips battlen tegen anderen, soms ook prijzen verdienen! <br /> <a href=\"https://www.citylegends.io/about-the-app\" rel=\"noreferrer\" target=\"_blank\">Lees hier meer over de app.</a>",
-        "downloadApp": "Download App"
+        "title": "Trainingsspots",
+        "parkourSpotDescription": "Waar train jij vandaag? Check de foto’s van spots bij jou in de buurt en zet je eigen ontdekkingen op de kaart.",
+        "parkourSpotButton": "Open de spotkaart",
+        "credit": "Gemaakt door Ward Weistra en de community.",
+        "indoorSpotsTitle": "Liever binnen trainen?",
+        "findGym": "Zoek een gym in de buurt",
+        "spotMapsTitle": "Losse spotkaarten van freerunners",
+        "shareSpotList": "Deel je eigen spotkaart"
     },
     "jams": {
         "europeShort": "Europa",

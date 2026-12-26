@@ -96,20 +96,14 @@
     },
     "spots": {
         "maps": "Spot maps",
-        "title": "Spots",
-        "description": "Finding parkour spots can take time, unless you already know where they are! Here you'll find apps, maps and lists that are great for spots in the Netherlands. Looking for something indoors? Try the <a href=\"/tools/gym-finder\">Gym Finder</a>.",
-        "parkourSpotTitle": "Parkour.Spot",
-        "parkourSpotDescription": "Parkour.Spot is the ultimate community-powered spot collection — 28,000+ locations synced with public maps, and recovered from legacy sources. Spots can be categorized and rated. Open-source, constantly growing, and built by Ward Weistra — absolute fucking legend.",
-        "parkourSpotButton": "Explore Parkour.Spot",
-        "spotMapsTitle": "Spot maps from freerunners",
-        "spotMapsDescription": "Excellent parkour spot maps from Dutch freerunners. These maps help you quickly find local spots and are ideal for anyone looking for new training locations. Do you have a spot map of your region? Feel free to share it using the button below!",
-        "shareSpotList": "Share your spot list here!",
-        "indoorSpotsTitle": "Indoor spots (gyms)",
-        "indoorSpotsDescription": "The weather isn't always nice, and covered spots are scarce! Training indoors is really nice then. Use the <a href=\"/tools/gym-finder\">Gym Finder</a> to find the nearest freerun gyms.",
-        "findGym": "Find a gym",
-        "cityLegendsTitle": "CityLegends",
-        "cityLegendsDescription": "CityLegends is a somewhat decent app for finding spots. At the spots you can watch or upload clips. You can battle others with your clips, sometimes even win prizes! <br /> <a href=\"https://www.citylegends.io/about-the-app\" rel=\"noreferrer\" target=\"_blank\">Read more about the app here.</a>",
-        "downloadApp": "Download App"
+        "title": "Training spots",
+        "parkourSpotDescription": "Where are you training today? Check out photos of spots near you and put your own finds on the map.",
+        "parkourSpotButton": "Open the spot map",
+        "credit": "Built by Ward Weistra and the community.",
+        "indoorSpotsTitle": "Prefer training indoors?",
+        "findGym": "Find a gym nearby",
+        "spotMapsTitle": "Individual maps by freerunners",
+        "shareSpotList": "Share your spot map"
     },
     "jams": {
         "europeShort": "Europe",
