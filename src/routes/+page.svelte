@@ -344,8 +344,10 @@
 	}
 	@media (width < 60rem) and (height < 480px) {
 		.home-hero {
-			background-position: center, left 42%;
-			background-size: cover, 55% auto;
+			background-image: linear-gradient(90deg, transparent min(26vw, 180px), #111c34 min(55vw, 350px)),
+				var(--hero-photo);
+			background-position: center, left 29%;
+			background-size: cover, min(55%, 350px) auto;
 			background-color: #111c34;
 			background-repeat: no-repeat;
 		}
