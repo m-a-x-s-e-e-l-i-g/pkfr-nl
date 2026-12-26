@@ -4,6 +4,7 @@
 
 	import '../app.pcss';
 	import '$lib/assets/scss/global.scss';
+	import MobileNav from '$lib/components/MobileNav.svelte';
 	import Header from '$lib/components/Header.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import Footer from '$lib/components/Footer.svelte';
@@ -50,6 +51,9 @@
 		</main>
 	{/key}
 	<Footer></Footer>
+	{#if !$isMenuOpen}
+		<MobileNav path={data.path} />
+	{/if}
 </div>
 {:else}
 <div class="min-h-screen flex items-center justify-center bg-background">

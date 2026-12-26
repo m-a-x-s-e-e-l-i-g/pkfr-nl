@@ -265,7 +265,7 @@
     <div class="filter-group spot-filter-group">
         <label for="search">{$t('filter.searchByName')}</label>
         <input
-            type="text"
+            type="search"
             id="search"
             bind:value={searchQuery}
             placeholder={$t('filter.searchPlaceholder')}
@@ -283,7 +283,7 @@
     </div>
 </div>
 
-<div class="results-count">
+<div class="results-count" role="status">
     {filteredPlacelists.length}
     {filteredPlacelists.length === 1 ? $t('filter.mapSingular') : $t('filter.mapPlural')}
     {$t('filter.found')}
@@ -504,5 +504,37 @@
         border-radius: 0.75rem;
         text-align: center;
         transition: all 0.2s ease;
+    }
+    @media (width < 48rem) {
+        .filters.spot-filters {
+            margin: 0 0 10px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            gap: 10px;
+        }
+        .spot-filter-group { flex-direction: row; align-items: center; }
+        .spot-filter-group:first-child label {
+            position: absolute;
+            clip-path: inset(50%);
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+        .spot-filter-group label { font-size: 14px; white-space: nowrap; }
+        .filters.spot-filters :global(.select) { flex: 1; min-width: 0; }
+        .filters.spot-filters :global(.input) { min-height: 48px; }
+        .results-count { font-size: 14px; margin-bottom: 8px; }
+        .placelist-list {
+            max-height: none;
+            overflow: visible;
+            box-shadow: none;
+            background: transparent;
+            border: none;
+        }
+        .placelist-item { border-block-start: 1px solid var(--color-border); }
+        .placelist-link { padding: 14px 0; font-size: 16px; }
+        .placelist-title { font-weight: 650; }
+        .placelist-author { font-size: 14px; }
     }
 </style>

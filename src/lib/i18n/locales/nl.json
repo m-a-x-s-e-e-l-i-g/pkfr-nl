@@ -5,6 +5,8 @@
         "joinWhatsapp": "Join WhatsApp"
     },
     "nav": {
+        "home": "Home",
+        "shortJams": "Jams",
         "spots": "Spots",
         "jams": "Jams & Events",
         "openGyms": "Open Gyms",
@@ -12,6 +14,11 @@
         "tools": "Tools"
     },
     "home": {
+        "country": "Nederland",
+        "nextJam": "Volgende jam",
+        "allJams": "Alle jams",
+        "todayGyms": "Open gyms vandaag",
+        "week": "Bekijk de hele week",
         "title": "Dé spot voor de Nederlandse parkour / freerunning scene",
         "subtitle": "Alles wat je nodig hebt om deel uit te maken, en op de hoogte te blijven van de Nederlandse parkour en freerunning community.",
         "quickNavTitle": "Snel navigeren",
@@ -36,6 +43,9 @@
         "viewAllEvents": "Bekijk alle events"
     },
     "openGymSchedule": {
+        "search": "Zoek op stad of gym",
+        "noMatches": "Geen sessies gevonden. Kies een andere dag of pas je zoekopdracht aan.",
+        "dayPicker": "Kies een dag",
         "today": "Vandaag",
         "tomorrow": "Morgen",
         "sessions": "{count, plural, one {# sessie} other {# sessies}}",
@@ -56,6 +66,7 @@
         "ical": "Abonneren in agenda-app"
     },
     "spots": {
+        "maps": "Spotkaarten",
         "title": "Spots",
         "description": "Parkour spots vinden kan tijd kosten, behalve als je al weet waar ze zijn! Je vind hier apps, kaarten en lijsten die goed zijn voor spots in Nederland. Zoek je liever iets binnen, probeer dan de <a href=\"/tools/gym-finder\">Gym Finder</a>.",
         "parkourSpotTitle": "Parkour.Spot",
@@ -72,6 +83,7 @@
         "downloadApp": "Download App"
     },
     "jams": {
+        "europeShort": "Europa",
         "pageTitle": "Jams & Events",
         "heading": "Parkour- en freerunagenda Nederland",
         "intro": "Vind parkour jams en freerunning events in Nederland in de communityagenda van pkfr.nl. Bekijk waar en wanneer je samen kunt trainen, nieuwe mensen ontmoet en van elkaar leert.",
@@ -125,7 +137,7 @@
     },
     "filter": {
         "searchByName": "Zoek op naam:",
-        "searchPlaceholder": "Zoek kaart...",
+        "searchPlaceholder": "Zoek op stad, kaart of maker",
         "filterByCountry": "Filter op land:",
         "allCountries": "Alle landen",
         "mapSingular": "kaart",

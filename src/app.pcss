@@ -337,3 +337,59 @@
 .icon-box-accent {
   @apply bg-accent/10 text-accent;
 }
+
+@media (width < 48rem) {
+  html {
+    scroll-padding-block: 64px calc(72px + env(safe-area-inset-bottom));
+  }
+
+  .page-wrapper {
+    padding-bottom: calc(65px + env(safe-area-inset-bottom));
+  }
+
+  .page-wrapper > header > div {
+    height: 60px;
+  }
+
+  .page-wrapper > main.main-content {
+    margin-block: 0;
+    padding: 0 16px 32px;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 12px 0 16px;
+  }
+
+  .mobile-heading h1 {
+    margin: 0;
+    padding: 0;
+    color: var(--color-foreground);
+    font-size: clamp(26px, 8vw, 34px) !important;
+    letter-spacing: -.03em;
+  }
+
+  main .mobile-heading a[href] {
+    padding-block: 12px;
+    font: 600 14px/20px var(--primaryFont);
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+}
+
+@media (width >= 48rem) {
+  .mobile-only {
+    display: none;
+  }
+}

@@ -18,7 +18,12 @@
 		: null);
 </script>
 
-<section class="page-hero" style={`--hero-photo: url("${heroPhoto}")`}>
+<div class="mobile-only mobile-heading">
+	<h1>{$t('nav.shortJams')}</h1>
+	<a href="/jams/europe">{$t('jams.europeShort')} →</a>
+</div>
+
+<section class="page-hero desktop-only" style={`--hero-photo: url("${heroPhoto}")`}>
 	<div class="hero-content">
 		<span class="hero-badge">🎉 Events</span>
 		<h1>{$t('jams.heading')}</h1>
@@ -28,8 +33,8 @@
 
 <section class="content-section">
 	<div class="calendar-card">
-		<h2>{$t('jams.upcomingTitle')}</h2>
-		<p class="section-subtitle">{$t('jams.upcomingSubtitle')}</p>
+		<h2 class="desktop-only">{$t('jams.upcomingTitle')}</h2>
+		<p class="section-subtitle desktop-only">{$t('jams.upcomingSubtitle')}</p>
 		<JamsList events={data.events} calendarUnavailable={data.calendarUnavailable} />
 		<p class="section-subtitle"><a href="/jams/archive">{$t('jamArchive.link')} →</a></p>
 
@@ -367,4 +372,5 @@
 			justify-content: center;
 		}
 	}
+
 </style>

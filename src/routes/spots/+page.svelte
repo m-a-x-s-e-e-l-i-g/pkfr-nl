@@ -5,7 +5,12 @@
 	const heroPhoto = '/images/hero-images/363de2f1-1c2d-4d56-8f11-06194e91d351_rw_1920.webp';
 </script>
 
-<section class="page-hero" style={`--hero-photo: url("${heroPhoto}")`}>
+<div class="mobile-only mobile-heading">
+	<h1>{$t('spots.maps')}</h1>
+	<a href="https://parkour.spot/">Parkour.Spot ↗</a>
+</div>
+
+<section class="page-hero desktop-only" style={`--hero-photo: url("${heroPhoto}")`}>
 	<div class="hero-content">
 		<span class="hero-badge">📍 Spots</span>
 		<h1>{$t('spots.title')}</h1>
@@ -13,7 +18,7 @@
 	</div>
 </section>
 
-<section class="content-section">
+<section class="content-section desktop-only">
 	<div class="spot-card featured">
 		<div class="spot-card-content">
 			<h2>{$t('spots.parkourSpotTitle')}</h2>
@@ -29,10 +34,10 @@
 </section>
 
 <section class="content-section">
-	<div class="spot-card">
+	<div class="spot-card maps">
 		<div class="spot-card-content full">
-			<h2>{$t('spots.spotMapsTitle')}</h2>
-			<p>{@html $t('spots.spotMapsDescription')}</p>
+			<h2 class="desktop-only">{$t('spots.spotMapsTitle')}</h2>
+			<p class="desktop-only">{@html $t('spots.spotMapsDescription')}</p>
 			<PlacelistFilter />
 			<a href="/tools/spot-map-finder" class="button">{$t('spots.shareSpotList')} →</a>
 		</div>
@@ -258,5 +263,10 @@
 			width: 100%;
 			justify-content: center;
 		}
+	}
+
+	@media (width < 48rem) {
+		.spot-card.maps { padding: 0; border: 0; background: transparent; }
+		.maps .spot-card-content { gap: 0; }
 	}
 </style>

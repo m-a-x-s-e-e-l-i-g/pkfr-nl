@@ -5,6 +5,8 @@
         "joinWhatsapp": "Join WhatsApp"
     },
     "nav": {
+        "home": "Home",
+        "shortJams": "Jams",
         "spots": "Spots",
         "jams": "Jams & Events",
         "openGyms": "Open Gyms",
@@ -12,6 +14,11 @@
         "tools": "Tools"
     },
     "home": {
+        "country": "Netherlands",
+        "nextJam": "Next jam",
+        "allJams": "All jams",
+        "todayGyms": "Open gyms today",
+        "week": "View full week",
         "title": "The spot for the Dutch parkour / freerunning scene",
         "subtitle": "Everything you need to be part of and stay up to date with the Dutch parkour and freerunning community.",
         "quickNavTitle": "Quick navigation",
@@ -36,6 +43,9 @@
         "viewAllEvents": "View all events"
     },
     "openGymSchedule": {
+        "search": "Search by city or gym",
+        "noMatches": "No sessions found. Try a different day or search term.",
+        "dayPicker": "Choose a day",
         "today": "Today",
         "tomorrow": "Tomorrow",
         "sessions": "{count, plural, one {# session} other {# sessions}}",
@@ -56,6 +66,7 @@
         "ical": "Subscribe in calendar app"
     },
     "spots": {
+        "maps": "Spot maps",
         "title": "Spots",
         "description": "Finding parkour spots can take time, unless you already know where they are! Here you'll find apps, maps and lists that are great for spots in the Netherlands. Looking for something indoors? Try the <a href=\"/tools/gym-finder\">Gym Finder</a>.",
         "parkourSpotTitle": "Parkour.Spot",
@@ -72,6 +83,7 @@
         "downloadApp": "Download App"
     },
     "jams": {
+        "europeShort": "Europe",
         "pageTitle": "Jams & Events",
         "heading": "Dutch parkour & freerunning calendar",
         "intro": "Find parkour jams and freerunning events in the Netherlands in the pkfr.nl community calendar. Discover where and when to train together, meet new people and learn from each other.",
@@ -125,7 +137,7 @@
     },
     "filter": {
         "searchByName": "Search by name:",
-        "searchPlaceholder": "Search map...",
+        "searchPlaceholder": "Search by city, map or creator",
         "filterByCountry": "Filter by country:",
         "allCountries": "All countries",
         "mapSingular": "map",
