@@ -106,4 +106,24 @@
 			padding: 1.5rem;
 		}
 	}
+
+	@media (width < 48rem) {
+		.tool-card {
+			display: grid;
+			grid-template-columns: 32px minmax(0, 1fr) 20px;
+			align-items: center;
+			gap: 4px 12px;
+			padding: 16px 0;
+			background: transparent;
+			border: 0;
+			border-bottom: 1px solid var(--color-border);
+			border-radius: 0;
+		}
+		.tool-card::before { display: none; }
+		.tool-card:hover { box-shadow: none; transform: none; }
+		.tool-emoji { font-size: 25px; grid-row: 1 / 3; }
+		.tool-title { font: 700 17px/1.3 var(--primaryFont) !important; }
+		.tool-description { grid-column: 2; font-size: 14px; line-height: 1.45; }
+		.tool-arrow { grid-area: 1 / 3 / 3; font-size: 20px; color: var(--color-primary); }
+	}
 </style>

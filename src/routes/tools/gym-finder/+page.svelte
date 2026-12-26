@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { MediaQuery } from 'svelte/reactivity';
+	import { ChevronRight, LocateFixed } from '@lucide/svelte';
 	import { getGyms } from '$lib/assets/js/gyms.js';
 	import { gymPath, gymDescription, gymMapUrl } from '$lib/gymDetails';
 	import Autoplay from "embla-carousel-autoplay";
@@ -12,18 +14,41 @@
 	import { t, locale } from 'svelte-i18n';
 
 
-	var latitude = $state();
-	var longitude = $state();
+	const mobile = new MediaQuery('(width < 48rem)', false);
+	let latitude = $state<number>();
+	let longitude = $state<number>();
+	let query = $state('');
+	let locating = $state(false);
+	let failed = $state(false);
+
+	function locate() {
+		if (!navigator.geolocation) {
+			failed = true;
+			return;
+		}
+		locating = true;
+		failed = false;
+		navigator.geolocation.getCurrentPosition(({ coords }) => {
+			latitude = coords.latitude;
+			longitude = coords.longitude;
+			locating = false;
+		}, () => {
+			failed = true;
+			locating = false;
+		}, { timeout: 10000 });
+	}
 
 	onMount(() => {
-		// retrieve user location
-		if (!navigator.geolocation) return;
-		navigator.geolocation.getCurrentPosition((position) => {
-			latitude = position.coords.latitude;
-			longitude = position.coords.longitude;
-		}, () => {});
+		if (!mobile.current) locate();
 	});
-	let gyms = $derived(getGyms(latitude, longitude));
+
+	const gyms = $derived(getGyms(latitude, longitude));
+	const term = $derived(query.trim().toLowerCase());
+	const results = $derived(mobile.current && term
+		? gyms.filter((gym) => [gym.name, gym.city, gym.address].some(value => value.toLowerCase().includes(term)))
+		: gyms);
+	const mapUrl = 'https://maps.app.goo.gl/4n4oQeJ4FysKAkcy5?g_st=ac';
+	const listUrl = 'https://parkour.spot/list/TERjePbjxp849xKTsvrQ';
 	const heroPhoto = '/images/gyms/jump-freerun/jump-freerun-den-haag-ninja-academy-3.jpg';
 </script>
 
@@ -291,10 +316,73 @@
 		display: flex;
 		justify-content: center;
 	}
+
+	@media (width < 48rem) {
+		.search { min-height: 48px; font-size: 16px; }
+		.finder-controls {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			font-size: 14px;
+			color: var(--color-muted-foreground);
+			margin: 4px 0;
+		}
+		.finder-controls button, .clear {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			min-height: 44px;
+			color: var(--color-primary);
+			font-size: 15px;
+			font-weight: 600;
+		}
+		.notice { font-size: 15px; }
+		.gym-grid { gap: 0; }
+		.gym-row {
+			display: grid;
+			align-items: center;
+			grid-template-columns: clamp(72px, 23vw, 110px) minmax(0, 1fr) 18px;
+			gap: 12px;
+			padding: 14px 0;
+			border-top: 1px solid var(--color-border);
+			text-decoration: none;
+			color: var(--color-muted-foreground);
+			font-size: 14px;
+			line-height: 1.4;
+			overflow-wrap: anywhere;
+		}
+		.gym-row :global(img) {
+			width: 100%;
+			aspect-ratio: 5/4;
+			object-fit: cover;
+			border-radius: 8px;
+		}
+		.gym-row h2 { font: 700 16px/1.3 var(--primaryFont) !important; color: var(--color-foreground); margin: 0 0 4px; }
+		.gym-row small { display: block; font-size: 13px; font-weight: 600; }
+		.list-link { padding: 14px 0; font-size: 15px; color: var(--color-primary); }
+	}
 </style>
 
 
-<section class="page-hero" style={`--hero-photo: url(\"${heroPhoto}\")`}>
+<div class="mobile-only">
+	<div class="mobile-heading">
+		<h1>{$t('tools.gymFinder.heading')}</h1>
+		<a href={mapUrl} target="_blank" rel="noopener noreferrer">{$t('mobile.map')} ↗</a>
+	</div>
+	<input type="search" class="input search" bind:value={query}
+		aria-label={$t('openGymSchedule.search')} placeholder={$t('openGymSchedule.search')} />
+	<div class="finder-controls">
+		<span role="status">{$t('mobile.totalGyms', { values: { count: results.length } })}</span>
+		<button type="button" disabled={locating} aria-pressed={latitude != null} onclick={locate}>
+			<LocateFixed size={16} aria-hidden="true" />
+			{$t(locating ? 'mobile.locating' : 'mobile.nearby')}
+		</button>
+	</div>
+	{#if failed}<p class="notice" role="status">{$t('mobile.locationFailed')}</p>{/if}
+	{#if !results.length}<button class="clear" onclick={() => query = ''}>{$t('mobile.showAll')}</button>{/if}
+</div>
+
+<section class="page-hero desktop-only" style={`--hero-photo: url(\"${heroPhoto}\")`}>
 	<div class="hero-content">
 		<span class="hero-badge">📍 Tool</span>
 		<h1>{$t('tools.gymFinder.heading')}</h1>
@@ -302,13 +390,13 @@
 		<div class="hero-actions">
 			<a
 				class="button"
-				href="https://maps.app.goo.gl/4n4oQeJ4FysKAkcy5?g_st=ac" target="_blank" rel="noopener noreferrer"
+				href={mapUrl} target="_blank" rel="noopener noreferrer"
 			>
 				{$t('tools.gymFinder.viewAllOnMap')}
 			</a>
 		</div>
 		<p class="mt-4">
-			<a href="https://parkour.spot/list/TERjePbjxp849xKTsvrQ" target="_blank" rel="noopener noreferrer">
+			<a href={listUrl} target="_blank" rel="noopener noreferrer">
 				{$t('tools.gymFinder.parkourSpotList')} ↗
 			</a>
 		</p>
@@ -316,7 +404,7 @@
 </section>
 
 {#if !latitude && !longitude}
-	<div class="location-notice" transition:slide>
+	<div class="location-notice desktop-only" transition:slide>
 		<Alert.Root>
 			<Icon data={locationArrow} class="h-4 w-4"/>
 			<Alert.Title>{$t('tools.gymFinder.permissionTitle')}</Alert.Title>
@@ -327,57 +415,74 @@
 	</div>
 {/if}
 <div class="gym-grid">
-	{#each gyms as gym}
-		<div class="gym-card">
-			<div class="carousel-container">
-				<Carousel.Root
-					plugins={[
-						Autoplay({
-						delay: 2000,
-						}),
-					]}
-					>
-					<Carousel.Content>
-						{#each gym.images as image}
-							<Carousel.Item>
-								<div class="gym-photo-frame">
-									<Image
-										src={`/${image}`}
-										layout="constrained"
-										alt=""
-										aria-hidden="true"
-										class="gym-photo-backdrop"
-										cdn={import.meta.env.DEV ? undefined : "netlify"}
-									/>
-									<Image
-										src={`/${image}`}
-										layout="constrained"
-										alt={gym.name}
-										class="gym-photo-main"
-										cdn={import.meta.env.DEV ? undefined : "netlify"}
-									/>
-								</div>
-							</Carousel.Item>
-						{/each}
-					</Carousel.Content>
-				</Carousel.Root>
-				{#if latitude && longitude}
-					<div class="gym-distance"><Icon data={locationArrow} class="h-3 w-3"/>{gym.distance.toFixed(1)} km</div>
-				{/if}
-			</div>
-			<div class="gym-content">
-				<h2 class="gym-name"><a href={gymPath(gym)}>{gym.name}</a></h2>
-				<p class="gym-city">{gym.city}</p>
-				<p class="gym-summary">{gymDescription(gym, $locale)}</p>
-				{#if gym.note}<p class="gym-source-note">{$t('gymDetails.locationNotice')}</p>{/if}
-				<div class="button-group">
-					<a class="button" href={gymPath(gym)}>{$t('gymDetails.viewGym')} →</a>
+	{#each results as gym (gym.slug)}
+		{#if mobile.current}
+			<a href={gymPath(gym)} class="gym-row">
+				<Image src={`/${gym.images[0]}`} width={160} height={128}
+					layout="constrained" alt="" loading="lazy"
+					cdn={import.meta.env.DEV ? undefined : "netlify"} />
+				<div>
+					<h2>{gym.name}</h2>
+					<span>{gym.city}{#if gym.distance != null} · {gym.distance.toFixed(1)} km{/if}</span>
+					{#if gym.note}<small>{$t('gymDetails.locationNotice')}</small>{/if}
 				</div>
-				<div class="secondary-links">
-					{#if !gym.locationUnconfirmed}<a href={gymMapUrl(gym)} target="_blank" rel="noopener noreferrer">{$t('tools.gymFinder.viewLocation')} ↗</a>{/if}
-					<a href={gym.website} target="_blank" rel="noopener noreferrer">{$t('tools.gymFinder.visitWebsite')} ↗</a>
+				<ChevronRight size={18} aria-hidden="true" />
+			</a>
+		{:else}
+			<div class="gym-card">
+				<div class="carousel-container">
+					<Carousel.Root
+						plugins={[
+							Autoplay({
+							delay: 2000,
+							}),
+						]}
+						>
+						<Carousel.Content>
+							{#each gym.images as image}
+								<Carousel.Item>
+									<div class="gym-photo-frame">
+										<Image
+											src={`/${image}`}
+											layout="constrained"
+											alt=""
+											aria-hidden="true"
+											class="gym-photo-backdrop"
+											cdn={import.meta.env.DEV ? undefined : "netlify"}
+										/>
+										<Image
+											src={`/${image}`}
+											layout="constrained"
+											alt={gym.name}
+											class="gym-photo-main"
+											cdn={import.meta.env.DEV ? undefined : "netlify"}
+										/>
+									</div>
+								</Carousel.Item>
+							{/each}
+						</Carousel.Content>
+					</Carousel.Root>
+					{#if latitude && longitude}
+						<div class="gym-distance"><Icon data={locationArrow} class="h-3 w-3"/>{gym.distance.toFixed(1)} km</div>
+					{/if}
+				</div>
+				<div class="gym-content">
+					<h2 class="gym-name"><a href={gymPath(gym)}>{gym.name}</a></h2>
+					<p class="gym-city">{gym.city}</p>
+					<p class="gym-summary">{gymDescription(gym, $locale)}</p>
+					{#if gym.note}<p class="gym-source-note">{$t('gymDetails.locationNotice')}</p>{/if}
+					<div class="button-group">
+						<a class="button" href={gymPath(gym)}>{$t('gymDetails.viewGym')} →</a>
+					</div>
+					<div class="secondary-links">
+						{#if !gym.locationUnconfirmed}<a href={gymMapUrl(gym)} target="_blank" rel="noopener noreferrer">{$t('tools.gymFinder.viewLocation')} ↗</a>{/if}
+						<a href={gym.website} target="_blank" rel="noopener noreferrer">{$t('tools.gymFinder.visitWebsite')} ↗</a>
+					</div>
 				</div>
 			</div>
-		</div>
+		{/if}
 	{/each}
 </div>
+<a class="mobile-only list-link" href={listUrl} target="_blank" rel="noopener noreferrer">
+	{$t('tools.gymFinder.parkourSpotList')} ↗
+</a>

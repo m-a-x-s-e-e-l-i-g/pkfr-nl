@@ -83,6 +83,7 @@
 					searching={picker && !!query.trim()} />
 			</div>
 
+			<a href="#submit-session" class="mobile-only submit-session">{$t('mobile.addGym')} ↓</a>
 			<div class="calendar-actions">
 				<a
 					href="https://calendar.google.com/calendar/?cid=MmY0OWI4ZDM0Njk2ZTI3YWE1MDhhNGM2NjllNDUzM2M3NGMxMWFlNGU1ZmZjOWRjNDhjZDVjMDZkMGEwM2NiM0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t"
@@ -118,7 +119,7 @@
 	</div>
 </section>
 
-<section class="content-section">
+<section class="content-section" id="submit-session">
 	<div class="section-card">
 		<h2>{$t('openGyms.submitTitle')}</h2>
 		<InputCollector pagePath={page.url.pathname}/>
@@ -350,7 +351,8 @@
 			color: var(--color-primary-foreground);
 		}
 		.week-controls { order: 1; margin-top: 20px; }
-		.calendar-actions { order: 2; }
+		.submit-session { order: 2; align-self: center; font-size: 15px; padding: 12px; color: var(--color-primary); }
+		.calendar-actions { order: 3; }
 		.schedule-range { font-size: 15px; margin: 0; }
 		.week-navigation { margin: 8px 0; gap: 8px; }
 		.week-navigation a { font-size: 14px; min-height: 44px; }

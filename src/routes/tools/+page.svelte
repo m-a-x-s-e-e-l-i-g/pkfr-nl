@@ -53,7 +53,11 @@
     ];
 </script>
 
-<section class="page-hero" style={`--hero-photo: url("${heroPhoto}")`}>
+<div class="mobile-only mobile-heading">
+    <h1>{$t('tools.heading')}</h1>
+</div>
+
+<section class="page-hero desktop-only" style={`--hero-photo: url("${heroPhoto}")`}>
     <div class="hero-content">
         <span class="hero-badge">🛠️ {$t('tools.heading')}</span>
         <h1>{$t('tools.heading')}</h1>
@@ -196,5 +200,8 @@
             font-size: 2rem;
         }
 
+    }
+    @media (width < 48rem) {
+        .tools-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
     }
 </style>

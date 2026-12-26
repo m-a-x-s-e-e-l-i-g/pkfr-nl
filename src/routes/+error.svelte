@@ -120,4 +120,13 @@ import { t } from 'svelte-i18n'
 			font-size: 1rem;
 		}
 	}
+
+	@media (width < 48rem) {
+		.error-container { padding: 22px 0; }
+		.error-content { gap: 14px; }
+		.error-code { padding: 0; font-size: 52px !important; color: var(--color-primary); }
+		.error-message { margin: 10px 0; color: var(--color-foreground); }
+		.error-subtitle { margin: 0; font-size: 16px; color: var(--color-muted-foreground); }
+		.parkour-guy { max-height: 24dvh; object-fit: contain; }
+	}
 </style>

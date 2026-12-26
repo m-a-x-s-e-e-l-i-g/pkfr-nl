@@ -1,4 +1,5 @@
 <script>
+	import MobileJamNav from '$lib/components/calendar/MobileJamNav.svelte';
 	import InputCollector from '$lib/components/InputCollector.svelte';
 	import { page } from '$app/state';
 	import JamsList from '$lib/components/calendar/JamsList.svelte';
@@ -18,10 +19,7 @@
 		: null);
 </script>
 
-<div class="mobile-only mobile-heading">
-	<h1>{$t('nav.shortJams')}</h1>
-	<a href="/jams/europe">{$t('jams.europeShort')} →</a>
-</div>
+<MobileJamNav active="/jams" />
 
 <section class="page-hero desktop-only" style={`--hero-photo: url("${heroPhoto}")`}>
 	<div class="hero-content">

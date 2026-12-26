@@ -6,18 +6,14 @@
 
 	let isCurrentPage = $derived($currentPage.startsWith(href))
 
-	const maybeCloseMenu = () => {
-		if (href != $currentPage) {
-			isMenuOpen.set(false)
-		}
-	}
+	const closeMenu = () => isMenuOpen.set(false)
 </script>
 
 
 <li>
 	<a
 		href={href}
-		onclick={maybeCloseMenu}
+		onclick={closeMenu}
 		class:active={isCurrentPage}
 		aria-current={isCurrentPage ? 'page' : false}
 		target={isExternal ? '_blank' : undefined}

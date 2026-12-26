@@ -1,4 +1,5 @@
 <script>
+    import MobileJamNav from '$lib/components/calendar/MobileJamNav.svelte';
     import { t } from 'svelte-i18n';
     import JamsList from '$lib/components/calendar/JamsList.svelte';
     export let data;
@@ -11,7 +12,9 @@
     };
 </script>
 
-<header class="archive-heading">
+<MobileJamNav active="/jams/archive" />
+
+<header class="archive-heading desktop-only">
     <span class="badge">{$t('jamArchive.badge')}</span>
     <h1>{$t('jamArchive.title')}</h1>
     <p>{$t('jamArchive.description')}</p>
@@ -26,10 +29,15 @@
             href={archiveUrl(1, region)}
             aria-current={data.region === region ? 'page' : undefined}
         >
-            {$t(`jamArchive.regions.${region}`)}
+            <span class="desktop-only">{$t(`jamArchive.regions.${region}`)}</span>
+            <span class="mobile-only">{$t(region === 'all' ? 'mobile.all' : `jamArchive.regions.${region}`)}</span>
         </a>
     {/each}
 </nav>
+
+{#if data.total > 0}
+    <p class="mobile-only archive-count">{$t('jamArchive.count', { values: { count: data.total } })}</p>
+{/if}
 
 {#if data.historyIncomplete}
     <div class="card p-6" role="status">
@@ -89,5 +97,26 @@
     }
     .archive-pagination {
         justify-content: space-between;
+    }
+
+    @media (width < 48rem) {
+        .archive-filters, .archive-pagination { margin: 12px 0; gap: 6px; }
+        .archive-filters a, .archive-pagination a {
+            flex: 1;
+            padding: 6px;
+            min-height: 44px;
+            font-size: 14px;
+            color: var(--color-foreground);
+        }
+        .archive-filters a[aria-current='page'] {
+            background: var(--color-primary);
+            color: var(--color-primary-foreground);
+        }
+        .archive-count, .archive-pagination span {
+            font-size: 14px;
+            color: var(--color-muted-foreground);
+            margin: 0 0 12px;
+        }
+        .archive-pagination span { width: 100%; text-align: center; order: -1; margin: 0; }
     }
 </style>

@@ -7,7 +7,11 @@
 
 </script>
 
-<section class="page-hero" style={`--hero-photo: url("${heroPhoto}")`}>
+<div class="mobile-only mobile-heading">
+    <h1>{$t('links.heading')}</h1>
+</div>
+
+<section class="page-hero desktop-only" style={`--hero-photo: url("${heroPhoto}")`}>
 	<div class="hero-content">
 		<span class="hero-badge">🔗 {$t('nav.links')}</span>
 		<h1>{$t('links.heading')}</h1>
@@ -326,5 +330,26 @@
 		.link-title {
 			font-size: 1rem;
 		}
+	}
+
+	@media (width < 48rem) {
+		.links-grid { gap: 0; }
+		.link-card {
+			position: relative;
+			padding: 12px 0;
+			margin: 0;
+			border: 0;
+			border-bottom: 1px solid var(--color-border);
+			border-radius: 0;
+			background: transparent;
+			gap: 12px;
+		}
+		.link-card:hover { transform: none; box-shadow: none; }
+		.link-icon { width: 40px; height: 40px; }
+		.link-icon :global(svg), .brand-favicon { width: 24px; height: 24px; }
+		.link-card a { min-height: 44px; gap: 8px; }
+		.link-card a::after { content: ''; position: absolute; inset: 0; }
+		.link-title { font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+		.link-arrow { color: var(--color-primary); font-size: 19px; }
 	}
 </style>

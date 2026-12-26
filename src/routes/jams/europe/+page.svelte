@@ -1,4 +1,5 @@
 <script>
+	import MobileJamNav from '$lib/components/calendar/MobileJamNav.svelte';
 	import JamsList from '$lib/components/calendar/JamsList.svelte';
 	import CalendarSubscribeActions from '$lib/components/calendar/CalendarSubscribeActions.svelte';
 	import { t } from 'svelte-i18n';
@@ -8,7 +9,9 @@
 	export let data;
 </script>
 
-<section class="page-hero" style={`--hero-photo: url("${heroPhoto}")`}>
+<MobileJamNav active="/jams/europe" />
+
+<section class="page-hero desktop-only" style={`--hero-photo: url("${heroPhoto}")`}>
 	<div class="hero-content">
 		<span class="hero-badge">🌍 International</span>
 		<h1>{$t('jamsEurope.heading')}</h1>
@@ -18,8 +21,8 @@
 
 <section class="content-section">
 	<div class="calendar-card">
-		<h2>{$t('jamsEurope.calendarTitle')}</h2>
-		<p class="section-subtitle">{$t('jamsEurope.calendarIntro')}</p>
+		<h2 class="desktop-only">{$t('jamsEurope.calendarTitle')}</h2>
+		<p class="section-subtitle desktop-only">{$t('jamsEurope.calendarIntro')}</p>
 		<JamsList
 			events={data.events}
 			calendarUnavailable={data.calendarUnavailable}
