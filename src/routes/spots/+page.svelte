@@ -46,10 +46,6 @@
 	<a class="share-map" href="/tools/spot-map-finder#add-map">{$t('spots.shareSpotList')} →</a>
 </details>
 
-<a class="citylegends" href="https://citylegends.io/download-app" target="_blank" rel="noopener noreferrer">
-	CityLegends <ArrowUpRight size={15} aria-hidden="true" />
-</a>
-
 <style>
 	.spotlight {
 		position: relative;
@@ -164,7 +160,7 @@
 	.other-maps summary::-webkit-details-marker { display: none; }
 	.other-maps[open] summary { margin-bottom: 16px; }
 	.other-maps[open] summary :global(svg:last-child) { transform: rotate(180deg); }
-	.other-maps .share-map, a.citylegends {
+	.other-maps .share-map {
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
@@ -172,7 +168,6 @@
 		color: var(--color-primary);
 		font: 600 15px/1.4 var(--primaryFont);
 	}
-	a.citylegends { color: var(--color-muted-foreground); font-size: 14px; margin-top: 8px; }
 
 	@media (width >= 60rem) {
 		:global(main.main-content):has(> .spotlight) { margin-top: 0; padding-top: 40px; }
