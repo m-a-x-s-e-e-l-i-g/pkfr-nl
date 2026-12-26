@@ -26,7 +26,7 @@
 <style>
     .mobile-nav { display: none; }
 
-    @media (width < 48rem) {
+    @media (width < 60rem) {
         .mobile-nav {
             position: fixed;
             z-index: 40;
@@ -60,5 +60,15 @@
             height: 3px;
             background: currentColor;
         }
+    }
+
+    @media (width < 60rem) and (height < 480px) {
+        .mobile-nav a {
+            display: flex;
+            justify-content: center;
+            min-height: 46px;
+            gap: 6px;
+        }
+        .mobile-nav :global(svg) { width: 18px; height: 18px; }
     }
 </style>

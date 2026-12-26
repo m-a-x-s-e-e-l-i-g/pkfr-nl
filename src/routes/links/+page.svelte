@@ -1,4 +1,5 @@
 <script>
+	import { Landmark, Users } from '@lucide/svelte';
 	import Icon from 'svelte-awesome';
 	import whatsapp from 'svelte-awesome/icons/whatsapp';
 	import { t } from 'svelte-i18n';
@@ -71,15 +72,7 @@
 		</li>
 		<li class="link-card website parkourculture">
 			<span class="link-icon">
-				<img
-					class="brand-favicon"
-					src="https://parkourculture.nl/favicon.ico"
-					alt="Parkourculture logo"
-					width="28"
-					height="28"
-					loading="lazy"
-					decoding="async"
-				/>
+				<Users size={24} aria-hidden="true" />
 			</span>
 			<a href="https://parkourculture.nl/" rel="noreferrer" target="_blank">
 				<span class="link-title">{$t('links.parkourcultureWebsite')}</span>
@@ -88,15 +81,7 @@
 		</li>
 		<li class="link-card website weavepk">
 			<span class="link-icon">
-				<img
-					class="brand-favicon"
-					src="https://www.weave-pk.nl/favicon.ico"
-					alt="Weave PK logo"
-					width="28"
-					height="28"
-					loading="lazy"
-					decoding="async"
-				/>
+				<Landmark size={24} aria-hidden="true" />
 			</span>
 			<a href="https://www.weave-pk.nl/museum" rel="noreferrer" target="_blank">
 				<span class="link-title">{$t('links.weaveMuseumTitle')}</span>
@@ -332,7 +317,7 @@
 		}
 	}
 
-	@media (width < 48rem) {
+	@media (width < 60rem) {
 		.links-grid { gap: 0; }
 		.link-card {
 			position: relative;

@@ -265,7 +265,7 @@
 		}
 	}
 
-	@media (width < 48rem) {
+	@media (width < 60rem) {
 		.spot-card.maps { padding: 0; border: 0; background: transparent; }
 		.maps .spot-card-content { gap: 0; }
 	}

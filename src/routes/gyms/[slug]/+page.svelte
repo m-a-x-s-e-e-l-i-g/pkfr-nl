@@ -580,7 +580,7 @@
             flex-wrap: wrap;
         }
     }
-    @media (width < 48rem) {
+    @media (width < 60rem) {
         .gym-breadcrumb { gap: 8px; margin: 0 0 6px; font-size: 14px; }
         .gym-breadcrumb a { min-height: 44px; color: var(--color-primary); }
         .gym-detail, .gym-body { gap: 18px; overflow-wrap: anywhere; }

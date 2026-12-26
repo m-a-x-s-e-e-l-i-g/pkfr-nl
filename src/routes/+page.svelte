@@ -293,7 +293,7 @@
 		color: var(--color-primary);
 	}
 
-	@media (width < 48rem) {
+	@media (width < 60rem) {
 		.home-hero {
 			margin: 0 -16px;
 			border: none;
@@ -337,9 +337,18 @@
 			text-decoration: none;
 		}
 	}
-	@media (width < 48rem) and (height <= 620px) {
+	@media (width < 60rem) and (height <= 620px) {
 		.home-hero { background-position: center 33%; }
 		.home-hero h1 { min-height: 105px; }
 		.home-agenda { margin-top: 4px; }
+	}
+	@media (width < 60rem) and (height < 480px) {
+		.home-hero {
+			background-position: center, left 42%;
+			background-size: cover, 55% auto;
+			background-color: #111c34;
+			background-repeat: no-repeat;
+		}
+		.home-hero h1 { width: 44%; min-height: 88px; font-size: 24px !important; }
 	}
 </style>

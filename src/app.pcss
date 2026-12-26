@@ -338,7 +338,7 @@
   @apply bg-accent/10 text-accent;
 }
 
-@media (width < 48rem) {
+@media (width < 60rem) {
   html {
     scroll-padding-block: 64px calc(72px + env(safe-area-inset-bottom));
   }
@@ -366,9 +366,10 @@
 
   .mobile-heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 4px 8px;
     margin: 12px 0 16px;
   }
 
@@ -388,17 +389,13 @@
   }
 }
 
-@media (width >= 48rem) {
+@media (width >= 60rem) {
   .mobile-only {
     display: none;
   }
 }
 
-@media (width < 48rem) {
-  main .mobile-heading {
-    flex-wrap: wrap;
-  }
-
+@media (width < 60rem) {
   .mobile-tabs {
     display: flex;
     margin-bottom: 14px;
@@ -421,8 +418,8 @@
     border-color: currentColor;
   }
 
-  main.main-content .content-section .section-card,
-  main.main-content .content-section .spot-card,
+  main.main-content .content-section .section-card:not(.week),
+  main.main-content .content-section .spot-card:not(.maps),
   main.main-content .section .card {
     min-width: 0;
     padding: 16px;
@@ -430,17 +427,12 @@
     overflow-wrap: anywhere;
   }
 
-  main.main-content .content-section .section-card.week,
-  main.main-content .content-section .spot-card.maps {
-    padding: 0;
-  }
-
-  main.main-content :is(.section-card, .spot-card, .card) :is(h2,h3) {
+  main.main-content :is(.section-card, .spot-card, .card) > :is(h2,h3) {
     font-size: 21px !important;
     margin: 0 0 10px;
   }
 
-  main.main-content :is(.section-card, .spot-card, .card) p,
+  main.main-content :is(.section-card, .spot-card, .card) > p,
   main.main-content .calendar-subscription p {
     font-size: 16px;
     line-height: 1.55;
@@ -493,12 +485,15 @@
     padding: 8px 20px;
     font-size: 20px;
   }
+  .page-wrapper > header .main-nav a.active { border-radius: 12px; }
   .page-wrapper > header .main-nav .menu-button { top: 8px; right: 16px; }
   html:has(.page-wrapper.open) { overflow: hidden; }
   .page-wrapper.open > main, .page-wrapper.open > footer { visibility: hidden; }
 }
 
-@media (width < 48rem) and (height < 480px) {
+@media (width < 60rem) and (height < 480px) {
+  .page-wrapper > header > div { height: 50px; }
+  .page-wrapper { padding-bottom: calc(47px + env(safe-area-inset-bottom)); }
   .page-wrapper > header .main-nav ul { display: grid; grid-template-columns: repeat(2, 1fr); }
   .page-wrapper > header .main-nav a { font-size: 16px; padding: 6px; }
 }

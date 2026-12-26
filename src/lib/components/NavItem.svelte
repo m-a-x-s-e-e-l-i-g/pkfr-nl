@@ -2,7 +2,7 @@
 	import { currentPage, isMenuOpen } from '$lib/assets/js/store'
 
 	let { href, children } = $props();
-	const isExternal = href?.startsWith('http');
+	const isExternal = $derived(href?.startsWith('http'));
 
 	let isCurrentPage = $derived($currentPage.startsWith(href))
 

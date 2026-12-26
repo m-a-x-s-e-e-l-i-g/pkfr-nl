@@ -99,7 +99,7 @@
         justify-content: space-between;
     }
 
-    @media (width < 48rem) {
+    @media (width < 60rem) {
         .archive-filters, .archive-pagination { margin: 12px 0; gap: 6px; }
         .archive-filters a, .archive-pagination a {
             flex: 1;

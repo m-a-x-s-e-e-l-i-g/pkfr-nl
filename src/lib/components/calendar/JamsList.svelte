@@ -298,7 +298,7 @@
             transition: none;
         }
     }
-    @media (width < 48rem) {
+    @media (width < 60rem) {
         .jam-agenda { gap: 20px; }
         .month-events { gap: 0; }
         .month-heading { margin: 8px 0 0; font-size: 13px !important; }

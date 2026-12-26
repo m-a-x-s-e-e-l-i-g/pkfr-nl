@@ -1,35 +1,20 @@
 <script>
+  import { jumpDistance } from '$lib/jumpDistance';
   import { t, locale } from 'svelte-i18n';
   import { myShoeSize, friendShoeSize } from '$lib/stores/settings';
 
   const heroPhoto = '/images/hero-images/7838e054-88de-4896-8fca-f80f125a7aa5_rw_1920.webp';
 
-    // Reactive variables
-    let steps = 10;
-    let lastUpdated = 'my'; // Track the last updated field
+  let steps = 10;
+  let lastUpdated = 'my';
+  $: result = jumpDistance($myShoeSize, $friendShoeSize, steps, lastUpdated);
+  $: myMeasuredDistance = lastUpdated === 'my' ? steps : result?.otherSteps;
+  $: friendMeasuredDistance = lastUpdated === 'friend' ? steps : result?.otherSteps;
 
-    // Conversion function: Shoe size to foot length in CM (Paris point system)
-    const shoeSizeToFootLength = (size) => size * 0.666;
-
-    // Helper function to round to the nearest half
-    const roundToNearestHalf = (value) => Math.round(value * 2) / 2;
-
-    // Reactive calculations
-    $: myFootLength = shoeSizeToFootLength($myShoeSize);
-    $: friendFootLength = shoeSizeToFootLength($friendShoeSize);
-
-    $: valid = $myShoeSize >= 30 && $myShoeSize <= 50 && $friendShoeSize >= 30 &&
-        $friendShoeSize <= 50 && steps > 0 && steps <= 99;
-    $: metres = steps * (lastUpdated === 'my' ? myFootLength : friendFootLength) / 100;
-    $: myMeasuredDistance = lastUpdated === 'my' ? steps
-        : valid ? roundToNearestHalf(metres * 100 / myFootLength) : undefined;
-    $: friendMeasuredDistance = lastUpdated === 'friend' ? steps
-        : valid ? roundToNearestHalf(metres * 100 / friendFootLength) : undefined;
-
-    function updateDistance(value, source) {
-        steps = value === '' ? undefined : Number(value);
-        lastUpdated = source;
-    }
+  function updateDistance(value, source) {
+    steps = value === '' ? undefined : Number(value);
+    lastUpdated = source;
+  }
 </script>
 
 <div class="mobile-only mobile-heading">
@@ -104,9 +89,9 @@
 <section class="content-section">
   <div class="results-card" aria-live="polite">
     <h2>{$t('mobile.result')}</h2>
-    {#if valid}
-      <p class="measurement"><strong>{metres.toLocaleString($locale, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong> {$t('mobile.meters')}</p>
-      <p>{roundToNearestHalf(metres / 0.3).toLocaleString($locale)} {$t('mobile.tiles')} · {roundToNearestHalf(metres / 0.05715).toLocaleString($locale)} {$t('mobile.bags')}</p>
+    {#if result}
+      <p class="measurement"><strong>{result.metres.toLocaleString($locale, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong> {$t('mobile.meters')}</p>
+      <p>{result.tiles.toLocaleString($locale)} {$t('mobile.tiles')} · {result.bags.toLocaleString($locale)} {$t('mobile.bags')}</p>
     {:else}
       <p>{$t('mobile.invalid')}</p>
     {/if}
@@ -253,7 +238,7 @@
     color: var(--color-foreground);
   }
 
-  @media (width < 48rem) {
+  @media (width < 60rem) {
     .instructions { margin: 0 0 14px; color: var(--color-muted-foreground); font-size: 15px; line-height: 1.4; }
     .content-section { margin: 0 0 18px; }
     .converter-grid { gap: 12px; grid-template-columns: minmax(0, 1fr); }
@@ -266,5 +251,17 @@
     .results-card { padding: 14px; border-radius: 12px; }
     .results-card p { margin: 4px 0 0; font-size: 15px; line-height: 1.4; }
     .measurement strong { color: var(--color-primary); font-size: 26px; font-variant-numeric: tabular-nums; }
+  }
+
+  @media (width < 60rem) and (height <= 620px) {
+    .instructions { display: none; }
+    .content-section { margin-bottom: 10px; }
+    .converter-grid { gap: 8px; }
+    .results-card { padding: 10px; }
+    .results-card h2 { display: none; }
+    .results-card p { margin: 0; }
+  }
+  @media (580px <= width < 60rem) {
+    .converter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   }
 </style>

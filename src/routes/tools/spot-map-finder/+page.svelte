@@ -8,7 +8,7 @@
 </script>
 
 <div class="mobile-only mobile-heading">
-    <h1>{$t('tools.spotMapFinder.heading')}</h1>
+    <h1>{$t('spots.maps')}</h1>
     <a href="#add-map">{$t('mobile.addMap')} ↓</a>
 </div>
 
@@ -154,7 +154,7 @@
     margin-top: 0;
   }
 
-  @media (width < 48rem) {
+  @media (width < 60rem) {
     .tool-card.finder { background: transparent; padding: 0; border: 0; }
     #add-map { padding: 16px; }
     #add-map h2 { font-size: 21px !important; margin: 0 0 12px; }

@@ -223,7 +223,7 @@
 		margin: 0 auto;
 	}
 
-	@media (width < 48rem) {
+	@media (width < 60rem) {
 		.formWrapper .form-field { min-width: 0; }
 		.formWrapper :is(input, select, textarea) {
 			display: block;

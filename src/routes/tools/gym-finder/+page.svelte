@@ -14,7 +14,7 @@
 	import { t, locale } from 'svelte-i18n';
 
 
-	const mobile = new MediaQuery('(width < 48rem)', false);
+	const mobile = new MediaQuery('(width < 60rem)', false);
 	let latitude = $state<number>();
 	let longitude = $state<number>();
 	let query = $state('');
@@ -317,7 +317,7 @@
 		justify-content: center;
 	}
 
-	@media (width < 48rem) {
+	@media (width < 60rem) {
 		.search { min-height: 48px; font-size: 16px; }
 		.finder-controls {
 			display: flex;
@@ -336,8 +336,9 @@
 			font-size: 15px;
 			font-weight: 600;
 		}
+		.finder-controls .located { text-decoration: underline; text-underline-offset: 4px; }
 		.notice { font-size: 15px; }
-		.gym-grid { gap: 0; }
+		.gym-grid { gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); column-gap: 24px; }
 		.gym-row {
 			display: grid;
 			align-items: center;
@@ -355,6 +356,7 @@
 			width: 100%;
 			aspect-ratio: 5/4;
 			object-fit: cover;
+			background: var(--color-muted);
 			border-radius: 8px;
 		}
 		.gym-row h2 { font: 700 16px/1.3 var(--primaryFont) !important; color: var(--color-foreground); margin: 0 0 4px; }
@@ -373,7 +375,7 @@
 		aria-label={$t('openGymSchedule.search')} placeholder={$t('openGymSchedule.search')} />
 	<div class="finder-controls">
 		<span role="status">{$t('mobile.totalGyms', { values: { count: results.length } })}</span>
-		<button type="button" disabled={locating} aria-pressed={latitude != null} onclick={locate}>
+		<button type="button" disabled={locating} class:located={latitude != null} onclick={locate}>
 			<LocateFixed size={16} aria-hidden="true" />
 			{$t(locating ? 'mobile.locating' : 'mobile.nearby')}
 		</button>
@@ -423,7 +425,7 @@
 					cdn={import.meta.env.DEV ? undefined : "netlify"} />
 				<div>
 					<h2>{gym.name}</h2>
-					<span>{gym.city}{#if gym.distance != null} · {gym.distance.toFixed(1)} km{/if}</span>
+					<span>{gym.city}{#if gym.distance != null}{' · '}{gym.distance.toFixed(1)} km{/if}</span>
 					{#if gym.note}<small>{$t('gymDetails.locationNotice')}</small>{/if}
 				</div>
 				<ChevronRight size={18} aria-hidden="true" />

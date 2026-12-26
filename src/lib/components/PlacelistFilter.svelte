@@ -505,15 +505,17 @@
         text-align: center;
         transition: all 0.2s ease;
     }
-    @media (width < 48rem) {
+    @media (width < 60rem) {
         .filters.spot-filters {
             margin: 0 0 10px;
+            flex-direction: column;
+            align-items: stretch;
             padding: 0;
             border: 0;
             background: transparent;
             gap: 10px;
         }
-        .spot-filter-group { flex-direction: row; align-items: center; }
+        .spot-filter-group { flex-direction: row; align-items: center; flex: none; width: 100%; }
         .spot-filter-group:first-child label {
             position: absolute;
             clip-path: inset(50%);

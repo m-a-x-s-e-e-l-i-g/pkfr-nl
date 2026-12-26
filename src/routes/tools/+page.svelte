@@ -201,7 +201,7 @@
         }
 
     }
-    @media (width < 48rem) {
-        .tools-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    @media (width < 60rem) {
+        .tools-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 24px; }
     }
 </style>

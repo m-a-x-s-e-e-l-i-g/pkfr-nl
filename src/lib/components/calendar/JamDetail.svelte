@@ -337,38 +337,9 @@
         outline: 3px solid var(--color-primary);
         outline-offset: 4px;
     }
-    @media (max-width: 48rem) {
-        .event-heading {
-            grid-template-columns: 5rem minmax(0, 1fr);
-            gap: 1rem;
-            padding-bottom: 1.5rem;
-        }
-        .date-poster {
-            padding: 1rem 0.25rem;
-        }
-        .date-poster strong {
-            font-size: 2.75rem;
-        }
-        .date-poster span {
-            font-size: 0.625rem;
-        }
-        .heading-copy h1 {
-            font-size: 1.5rem !important;
-            margin-block: 0.5rem;
-        }
-        .heading-copy p {
-            font-size: 0.875rem;
-        }
-        .event-body {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 2rem;
-            padding-top: 1.5rem;
-        }
-        .event-practical {
-            grid-row: 1;
-        }
-    }
-    @media (width < 48rem) {
+    @media (width < 60rem) {
+        .event-practical { grid-row: 1; }
+        .event-body { grid-template-columns: minmax(0, 1fr); }
         .back-link, .map-link, .source-link { min-height: 44px; margin: 0; font-size: 14px; }
         .back-link { color: var(--color-primary); }
         .past-event { margin: 4px 0 14px; padding: 10px 14px; gap: 0; }

@@ -107,7 +107,7 @@
 		}
 	}
 
-	@media (width < 48rem) {
+	@media (width < 60rem) {
 		.tool-card {
 			display: grid;
 			grid-template-columns: 32px minmax(0, 1fr) 20px;

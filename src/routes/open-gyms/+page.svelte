@@ -17,7 +17,7 @@
 	let { data } = $props();
 
 	// Keep the full week in server HTML and when switching back to desktop.
-	const mobile = new MediaQuery('(width < 48rem)', false);
+	const mobile = new MediaQuery('(width < 60rem)', false);
 	let query = $state('');
 	let selected = $state(0);
 	afterNavigate(() => { selected = 0; });
@@ -316,7 +316,7 @@
 		}
 	}
 
-	@media (width < 48rem) {
+	@media (width < 60rem) {
 		.gym-content > :global(.tool-card) { display: none; }
 		.section-card.week {
 			display: flex;

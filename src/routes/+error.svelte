@@ -121,7 +121,7 @@ import { t } from 'svelte-i18n'
 		}
 	}
 
-	@media (width < 48rem) {
+	@media (width < 60rem) {
 		.error-container { padding: 22px 0; }
 		.error-content { gap: 14px; }
 		.error-code { padding: 0; font-size: 52px !important; color: var(--color-primary); }

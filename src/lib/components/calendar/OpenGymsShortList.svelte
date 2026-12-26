@@ -247,7 +247,7 @@
             transition: none;
         }
     }
-    @media (width < 48rem) {
+    @media (width < 60rem) {
         .gym-schedule { grid-template-columns: 1fr; }
         .schedule-day {
             background: transparent;
