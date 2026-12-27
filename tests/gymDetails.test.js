@@ -12,16 +12,17 @@ import {
 import { pageMetadata, SITE_ORIGIN } from '../src/lib/seo.js';
 import { structuredPage } from '../src/lib/eventData.js';
 
-test('all 34 gyms have unique permanent routes, bilingual source summaries and existing photos', () => {
-    assert.equal(gymList.length, 34);
-    assert.equal(new Set(gymList.map(gymPath)).size, 34);
+test('all gyms have unique permanent routes, bilingual source summaries and local images', () => {
+    assert.equal(gymList.length, 36);
+    assert.equal(new Set(gymList.map(gymPath)).size, gymList.length);
     for (const gym of gymList) {
         assert.match(gym.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
         assert.equal(getGym(gym.slug), gym);
         assert.ok(gym.description.nl && gym.description.en && gym.city);
         assert.ok(gym.sources.length && gym.reviewedAt);
         for (const source of gym.sources) assert.equal(new URL(source).protocol, 'https:');
-        for (const photo of gym.images) assert.ok(existsSync(`static/${photo}`), photo);
+        assert.ok(gym.images.length);
+        for (const image of gym.images) assert.ok(existsSync(`static/${image}`), image);
         const metadata = pageMetadata(gymPath(gym), { gym });
         assert.ok(metadata.title.includes(gym.city));
         assert.equal(metadata.canonical, `${SITE_ORIGIN}${gymPath(gym)}`);
@@ -35,8 +36,29 @@ test('all 34 gyms have unique permanent routes, bilingual source summaries and e
     assert.ok(getGyms(52.37, 4.61).every((gym) => Number.isFinite(gym.distance)));
 });
 
+test('Utrecht and Apeldoorn have distinct community listings and routable addresses', () => {
+    for (const [slug, city, postcode, latitude, longitude] of [
+        ['younity-utrecht', 'Utrecht', '3562 LN', 52.1124, 5.1103],
+        ['kdo-gym-apeldoorn', 'Apeldoorn', '7336 AZ', 52.1918, 5.9352]
+    ]) {
+        const gym = getGym(slug);
+        const spot = new URL(gym.parkourSpot);
+        assert.equal(spot.origin, 'https://parkour.spot');
+        assert.ok(spot.pathname.startsWith(`/nl/${city.toLowerCase()}/`));
+        const schema = structuredGym(gym, SITE_ORIGIN);
+        assert.equal(schema.address.postalCode, postcode);
+        assert.equal(schema.address.addressLocality, city);
+        assert.equal(new URL(schema.hasMap).searchParams.get('query'), gym.address);
+        const [nearest] = getGyms(latitude, longitude);
+        assert.equal(nearest.slug, slug);
+        assert.ok(nearest.distance < 0.1);
+    }
+});
+
 test('calendar venue matches handle real source spelling, order and multiple branches', () => {
     const fixtures = [
+        ['younity-utrecht', 'Jonkvrouw Sanderijndreef 35, 3562 LN Utrecht'],
+        ['kdo-gym-apeldoorn', 'FSG Campus, Laan van Westenenk 4, Apeldoorn'],
         [
             'jump-freerun-haagse-sport-centrale',
             'Johan Van Veenplein 12, 2521 Den Haag, Netherlands'
@@ -120,5 +142,5 @@ test('uncertain indoor locations retain pages without claiming their old address
     const collection = structuredPage(pageMetadata('/tools/gym-finder'), { gyms: gymList })[
         '@graph'
     ];
-    assert.equal(collection.find((item) => item['@type'] === 'ItemList').numberOfItems, 34);
+    assert.equal(collection.find((item) => item['@type'] === 'ItemList').numberOfItems, gymList.length);
 });

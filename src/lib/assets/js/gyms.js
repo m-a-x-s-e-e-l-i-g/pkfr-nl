@@ -393,6 +393,24 @@ const locations = [
         images: [
             'images/gyms/elevation-freerun/elevation-freerun-1.jpeg'
         ]
+    },
+    {
+        name: 'Younity Utrecht',
+        address: 'Jonkvrouw Sanderijndreef 35, 3562 LN Utrecht',
+        latitude: 52.1120586,
+        longitude: 5.1098832,
+        parkourSpot: 'https://parkour.spot/nl/utrecht/7PoDwO08QfNWzvytFmUx',
+        mapOnly: true,
+        images: ['images/gyms/maps/younity-utrecht.webp']
+    },
+    {
+        name: 'KDO Gym Apeldoorn',
+        address: 'Laan van Westenenk 4, 7336 AZ Apeldoorn',
+        latitude: 52.1918804,
+        longitude: 5.9349748,
+        parkourSpot: 'https://parkour.spot/nl/apeldoorn/U8Jt3QU5q4XjzVHfjzAO',
+        mapOnly: true,
+        images: ['images/gyms/maps/kdo-gym-apeldoorn.webp']
     }
 ];
 

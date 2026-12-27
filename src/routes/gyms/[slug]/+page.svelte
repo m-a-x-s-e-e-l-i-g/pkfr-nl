@@ -64,19 +64,31 @@
         </div>
     </header>
 
-    <section class="gym-gallery" aria-label={$t('gymDetails.photos')}>
+    <section
+        class="gym-gallery"
+        aria-label={gym.mapOnly ? $t('gymDetails.locationMap') : $t('gymDetails.photos')}
+    >
         <figure class="main-photo">
             <Image
                 src={`/${gym.images[selectedPhoto]}`}
                 width={960}
                 height={720}
                 layout="constrained"
-                alt={`${gym.name} — ${$t('gymDetails.photo')} ${selectedPhoto + 1}`}
+                alt={gym.mapOnly
+                    ? `${$t('gymDetails.locationMap')} — ${gym.address}`
+                    : `${gym.name} — ${$t('gymDetails.photo')} ${selectedPhoto + 1}`}
                 priority
                 cdn={import.meta.env.DEV ? undefined : 'netlify'}
             />
-            <figcaption>{selectedPhoto + 1} / {gym.images.length}</figcaption>
+            {#if !gym.mapOnly}
+                <figcaption>{selectedPhoto + 1} / {gym.images.length}</figcaption>
+            {/if}
         </figure>
+        {#if gym.parkourSpot}
+            <a class="text-link" href={gym.parkourSpot} target="_blank" rel="noopener noreferrer">
+                {$t('gymDetails.communityPhotos')} <ArrowUpRight size={16} />
+            </a>
+        {/if}
         {#if gym.images.length > 1}
             <div class="photo-picker">
                 {#each gym.images as photo, index}
