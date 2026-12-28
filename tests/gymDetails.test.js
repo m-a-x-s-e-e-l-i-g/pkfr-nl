@@ -42,6 +42,7 @@ test('Utrecht and Apeldoorn have distinct community listings and routable addres
         ['kdo-gym-apeldoorn', 'Apeldoorn', '7336 AZ', 52.1918, 5.9352]
     ]) {
         const gym = getGym(slug);
+        assert.ok(new Set(gym.images).size > 1, `${slug} should have a photo gallery`);
         const spot = new URL(gym.parkourSpot);
         assert.equal(spot.origin, 'https://parkour.spot');
         assert.ok(spot.pathname.startsWith(`/nl/${city.toLowerCase()}/`));
