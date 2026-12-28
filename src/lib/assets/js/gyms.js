@@ -400,8 +400,14 @@ const locations = [
         latitude: 52.1120586,
         longitude: 5.1098832,
         parkourSpot: 'https://parkour.spot/nl/utrecht/7PoDwO08QfNWzvytFmUx',
-        mapOnly: true,
-        images: ['images/gyms/maps/younity-utrecht.webp']
+        images: [
+            'images/gyms/younity/younity-1.webp',
+            'images/gyms/younity/younity-2.webp',
+            'images/gyms/younity/younity-3.webp',
+            'images/gyms/younity/younity-4.webp',
+            'images/gyms/younity/younity-5.webp',
+            'images/gyms/younity/younity-6.webp'
+        ]
     },
     {
         name: 'KDO Gym Apeldoorn',
@@ -409,8 +415,7 @@ const locations = [
         latitude: 52.1918804,
         longitude: 5.9349748,
         parkourSpot: 'https://parkour.spot/nl/apeldoorn/U8Jt3QU5q4XjzVHfjzAO',
-        mapOnly: true,
-        images: ['images/gyms/maps/kdo-gym-apeldoorn.webp']
+        images: ['images/gyms/kdo/kdo-1.webp', 'images/gyms/kdo/kdo-2.webp']
     }
 ];
 
