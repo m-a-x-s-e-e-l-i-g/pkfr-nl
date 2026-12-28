@@ -312,5 +312,35 @@ export const gymProfiles = {
         'Elevation Academy is Elevation Freerun’s own gym in Enschede. It is set up for parkour and freerunning, offering classes and workshops for different skill levels.',
         ['lessons', 'workshops'],
         'https://www.elevationfreerun.com/'
+    ),
+    'Younity Utrecht': profile(
+        'younity-utrecht',
+        'Utrecht',
+        'Bij Younity in Overvecht kunnen jongeren gratis freerunnen, boulderen en calisthenics doen. Neem je ID-kaart mee en meld je bij binnenkomst aan met je naam en leeftijd.',
+        'Young people can try freerunning, bouldering and calisthenics for free at Younity in Overvecht. Bring your ID and give your name and age at the entrance.',
+        ['calisthenics'],
+        'https://www.younityutrecht.nl/jongeren',
+        {
+            reviewedAt: '2026-12-27',
+            sources: [
+                'https://www.younityutrecht.nl/jongeren',
+                'https://www.younityutrecht.nl/contact'
+            ]
+        }
+    ),
+    'KDO Gym Apeldoorn': profile(
+        'kdo-gym-apeldoorn',
+        'Apeldoorn',
+        'KDO geeft freerunlessen in de ASM-hal op de FSG Campus. Er zijn groepen voor 8 tot en met 11 jaar en voor 12 jaar en ouder. Je kunt je per mail aanmelden voor een proefles.',
+        'KDO teaches freerunning in the ASM hall on the FSG Campus. There are separate groups for ages 8–11 and 12 and up. Email the club to arrange a trial class.',
+        ['lessons'],
+        'https://kdoapeldoorn.nl/lesuren-en-locaties-freerunnen/',
+        {
+            reviewedAt: '2026-12-27',
+            sources: [
+                'https://kdoapeldoorn.nl/freerunnen/',
+                'https://kdoapeldoorn.nl/lesuren-en-locaties-freerunnen/'
+            ]
+        }
     )
 };
